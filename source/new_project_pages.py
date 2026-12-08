@@ -129,9 +129,9 @@ PAGES = [
         desc='Cozy browser game about running a stall at a forest night market. Spirits ask for items through picture bubbles, and the player combines matching items before their patience runs out.',
         intro='<strong>Lantern Market</strong> is a cozy browser game about running a stall at a forest night market. Spirits arrive with picture requests, and the player combines items whose icons match before each spirit’s patience runs out. It runs on an HTML5 canvas at 320 × 180, every sprite is drawn from code, and it plays with a mouse, touch, or keyboard.',
         info=[('Year', '2026'), ('Role', 'Game Designer · Pixel Artist · Programmer'), ('Tools', 'HTML5 Canvas · JavaScript · Web Audio')],
-        play=('../games/lantern-market/', '▶ Play Game'),
+        play=('../games/lantern-market/index.html', '▶ Play in Browser'),
         sections=[
-            embed('Play it here', '../games/lantern-market/', 'Lantern Market game',
+            embed('Play it here', '../games/lantern-market/index.html', 'Lantern Market game',
                   'Tap a spirit, add up to two items whose icons match its bubble, then press Give. Keys: 1 to 5 add items, Enter gives, arrow keys switch spirits.'),
             text_section('Design breakdown', '''<ul class="case-list">
           <li><strong>Core loop.</strong> Read a request, build an order from up to two items, serve it before the patience bar empties. Exact matches pay 2 moonstones per icon plus a speed bonus of up to 3.</li>
@@ -148,7 +148,7 @@ PAGES = [
         desc='UI case study for the Walk With Us bestiary, the courier’s only guide through a haunted forest: wireframes, a two-page journal layout, and a working prototype.',
         intro='<strong>The bestiary</strong> is the courier’s only guide in <em>Walk With Us</em>, so it has to be quick to scan in the middle of a scene and pleasant to read when the player stops to look. This case study follows it from two wireframe directions to a working journal-style prototype that uses the game’s concept art.',
         info=[('Year', '2026'), ('Role', 'UX/UI Designer'), ('Tools', 'HTML · CSS · JavaScript')],
-        play=('../prototypes/bestiary/', '▶ Try the Prototype'),
+        play=('../prototypes/bestiary/index.html', '▶ Try the Prototype'),
         sections=[
             text_section('The problem', '''<p class="case-text">Players meet creatures one at a time while crossing the forest, and need to check what a creature is and where it was found without losing their place. A plain list hides everything behind a full-screen page, which makes comparing creatures slow.</p>
         <ul class="case-list">
@@ -177,27 +177,28 @@ PAGES = [
           <li>Show only creatures you have not read yet.</li>
           <li>On a phone, open the Fox Spirit and get back to the list.</li>
         </ul>'''),
-            embed('Try the prototype', '../prototypes/bestiary/', 'Bestiary UI prototype',
+            embed('Try the prototype', '../prototypes/bestiary/index.html', 'Bestiary UI prototype',
                   'Click a creature to open its page, or use the arrow keys and Enter.'),
         ],
     ),
     dict(
         slug='night-bus-stop', title='Night Bus Stop', plain='Night Bus Stop', cover='images/web/NightBusStop.jpg',
-        desc='Stylized low-poly 3D scene of a lantern-lit bus stop in a pine forest at night, modeled, lit and rendered in Blender EEVEE.',
-        intro='<strong>Night Bus Stop</strong> is a stylized low-poly environment: a lone bus shelter on a forest road, lit by a street lantern, a paper lantern, and fireflies. The goal was a quiet, story-driven mood built from simple shapes, with warm light in a cool blue night. The scene is about 10,500 triangles across 611 objects, with 22 materials and 4 lights.',
+        desc='Stylized low-poly 3D scene of a lived-in forest bus stop at night, with a sleeping cat, flyers, puddles and fireflies, modeled, lit and rendered in Blender EEVEE.',
+        intro='<strong>Night Bus Stop</strong> is a stylized low-poly environment about the last stop on a forest road. The goal was a scene that feels lived in rather than placed: poles lean, paint is patchy, flyers are taped to the glass, leaves gather on the curb, and a cat has claimed the bench while someone’s backpack waits for the bus. Warm lamp light sits against a cool blue night.',
         info=[('Year', '2026'), ('Role', '3D Environment Artist'), ('Tools', 'Blender · EEVEE · Python')],
         play=('#renders', '▶ View Renders'),
         sections=[
             '\n      <div id="renders"></div>' + viewer('Renders', [
-                ('images/web/NightBusStop.jpg', 'Hero Shot', 'Low camera along the road so the dashed lines lead to the shelter. The warm shelter and lamp sit against the cool moonlit pines, and light fog makes the lamps glow.'),
-                ('images/web/NightBusStopClose.jpg', 'Bench Close-up', 'A backpack left on the bench hints at a traveler waiting for the last bus. The paper lantern adds a second warm source and the bloom pass softens it.'),
-                ('images/web/NightBusStopClay.jpg', 'Clay Breakdown', 'Workbench render with cavity shading to show the modeling: faceted three-tier pines, beveled props, and how the trees are placed to frame the shelter and keep the road clear.'),
+                ('images/web/NightBusStop.jpg', 'Hero Shot', 'Low, slightly tilted camera along the road, like a photo taken while walking up. The puddle reflects the shelter light, power lines lead the eye in, and fog lets the lamps glow into the air.'),
+                ('images/web/NightBusStopClose.jpg', 'Bench Close-up', 'A cat asleep next to a forgotten backpack, with shallow depth of field. The timetable and flyers behind it hint at who uses this stop.'),
+                ('images/web/NightBusStopClay.jpg', 'Clay Breakdown', 'Workbench render with cavity shading to show the modeling: uneven terrain, irregular pines, grass in the sidewalk cracks, and the layout that frames the shelter and keeps the road clear.'),
             ]),
             text_section('Scene breakdown', '''<ul class="case-list">
-          <li><strong>Modeling.</strong> Built from primitives with flat shading for a crisp low-poly look. Pines use three stacked seven-sided cones with random rotation so no two read the same, and props use bevels to catch light.</li>
-          <li><strong>Lighting.</strong> Cool sun light as moonlight, a warm point light in the street lantern, an area light under the shelter roof, and a small orange light in the paper lantern.</li>
-          <li><strong>Atmosphere.</strong> A low-density volume adds fog so light spreads into the air, a procedural star sky comes from a Voronoi texture, and a bloom pass in the compositor makes emissive fireflies glow.</li>
-          <li><strong>Procedural layout.</strong> The scene is built by a Python script, so tree placement, lighting, and cameras can be changed and the whole scene rebuilt in under a minute.</li>
+          <li><strong>Storytelling props.</strong> A sleeping cat, a backpack, a timetable, taped flyers, a bin with a missed paper cup, moths around the lamp, and power lines. Each one suggests someone was here.</li>
+          <li><strong>Imperfection on purpose.</strong> Posts, sign and lamp lean by a few degrees, bench slats sit unevenly, road dashes are worn or missing, and the ground rolls away from the road using layered noise.</li>
+          <li><strong>Painterly materials.</strong> Every material blends two colors through procedural noise, and the bench uses a wave texture for wood grain, so no surface reads as one flat color.</li>
+          <li><strong>Lighting and atmosphere.</strong> Cool moonlight, a warm street lantern, a shelter light and a paper lantern, plus a distant window. Volumetric fog, screen space reflections in the puddles, bloom, and a soft vignette finish the mood.</li>
+          <li><strong>Built with Python.</strong> The scene is generated by a script, so placement, lighting and cameras can be adjusted and rebuilt in about a minute. About 46,500 triangles across 1,195 objects, with 47 materials.</li>
         </ul>'''),
         ],
     ),
