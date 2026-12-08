@@ -27,59 +27,74 @@ function overlay(base, layer, top = 0) {
   return out.map(r => r.join(''));
 }
 
-const GHOST = [
+// Two base bodies: a round hamster and a wide pond frog
+const HAMSTER = [
   '................',
   '................',
-  '................',
-  '.....oooooo.....',
-  '....obbbbbbo....',
-  '...obllbbbbbo...',
-  '..obllbbbbbbbo..',
-  '..oblbbbbbbbbo..',
-  '..obbebbbbebbo..',
-  '..obbebbbbebbo..',
-  '..obcbbwwbbcbo..',
+  '...oo......oo...',
+  '..okko....okko..',
   '..obbbbbbbbbbo..',
-  '..obbbbbbbbbdo..',
-  '..obbbbbbbbddo..',
-  '..obobbobbobdo..',
-  '...o.oo.oo.oo...',
+  '.obllbbbbbbbbbo.',
+  '.obbEebbbbEebbo.',
+  '.obbeebbbbeebbo.',
+  '.owwbbbnnbbbwwo.',
+  '.owwwwwmmwwwwwo.',
+  'obbwwwwwwwwwwbbo',
+  'obbwwwwwwwwwwbbo',
+  'obbwwppwwppwwbbo',
+  'obdbwwwwwwwwbdbo',
+  '.oddbbbbbbbbddo.',
+  '..opoooooooopo..',
+];
+const FROG = [
+  '................',
+  '................',
+  '...ooo....ooo...',
+  '..owwwo..owwwo..',
+  '..owewo..owewo..',
+  '..obbbbbbbbbbo..',
+  '.obllbbbbbbbbbo.',
+  '.obbbbbbbbbbbbo.',
+  '.obcbbbbbbbbcbo.',
+  '.obmbbbbbbbbmbo.',
+  '.obbmmmmmmmmbbo.',
+  'obbbbyyyyyybbbbo',
+  'obbbyyyyyyyybbbo',
+  'obdbyyyyyyyybdbo',
+  '.oddbbbbbbbbddo.',
+  'oooo..oooo..oooo',
 ];
 
 const SPIRITS = [
   {
-    id: 'moth', name: 'Moth Wisp', night: 1, wants: 'glow', also: ['sweet', 'cool'], glow: '#fff3c0',
-    blurb: 'Drawn to any light left burning after midnight. Pays in moonstones it finds on windowsills.',
-    rows: overlay(overlay(GHOST, ['....o......o....', '.....o....o.....', '......o..o......']),
-      ['gg............gg', 'gGg..........gGg', 'gGg..........gGg', 'ggg..........ggg', '.g............g.'], 6),
-    pal: { o: '#4a4060', b: '#f1ecd2', l: '#ffffff', d: '#cfc6a2', e: '#2a2040', w: '#2a2040', c: '#ffb3c0', g: '#c9b8ef', G: '#8f7fd0' },
+    id: 'honey-hamster', name: 'Honey Hamster', night: 1, wants: 'warm', also: ['sweet', 'glow'],
+    blurb: 'Stuffs its cheeks with anything warm and hurries home before it cools. Pays in sunflower seeds it swears are moonstones.',
+    rows: HAMSTER,
+    pal: { o: '#3a2010', b: '#e0a050', l: '#f6cf8a', d: '#b07434', w: '#fff4e2', e: '#1a0e08', E: '#ffffff', k: '#f0a0a8', n: '#ff8a9a', m: '#8a4a2a', p: '#f0a0a8' },
   },
   {
-    id: 'fox', name: 'Ember Fox', night: 1, wants: 'warm', also: ['sweet', 'glow'], glow: '#ff9a50',
-    blurb: 'Carries a coal in its tail to keep warm. Always orders something hot, and usually something sweet.',
-    rows: overlay(GHOST, ['...o........o...', '..obo......obo..', '..obko....okbo..', '..obkko..okkbo..']),
-    pal: { o: '#3a1606', b: '#e07a3a', l: '#f6b07a', d: '#b4542a', e: '#1a0e10', w: '#3a1606', c: '#ff9aa8', k: '#ffb3c0' },
+    id: 'lantern-frog', name: 'Lantern Frog', night: 1, wants: 'glow', also: ['sweet', 'cool'], glow: '#fff3c0',
+    blurb: 'Its belly glows softly when it is happy, so it collects anything that shines. Croaks once to say thank you.',
+    rows: FROG,
+    pal: { o: '#14301a', b: '#7cc46a', l: '#b8f09a', d: '#4e8f44', w: '#ffffff', e: '#10201a', c: '#ff9aa8', m: '#14301a', y: '#fff0a0' },
   },
   {
-    id: 'owl', name: 'Old Owl', night: 1, wants: 'warm', also: ['earthy', 'cool'],
-    blurb: 'Has visited the market longer than anyone remembers. Likes warm drinks and quiet company.',
-    rows: overlay(overlay(GHOST, ['...o........o...', '...oo......oo...'], 2),
-      ['..obwwwbbwwwbo..', '..obwewbbwewbo..', '..obwewbbwewbo..', '..obwwwyywwwbo..', '..obbbbyybbbbo..'], 7),
-    pal: { o: '#2a1a10', b: '#8a6040', l: '#b48a60', d: '#5e3e28', e: '#1a0e08', w: '#f4e6c8', c: '#d88a8a', y: '#e2bd72' },
+    id: 'cocoa-hamster', name: 'Cocoa Hamster', night: 1, wants: 'sweet', also: ['warm', 'earthy'],
+    blurb: 'The oldest regular at the market. Always orders something sweet and naps on the counter while it waits.',
+    rows: HAMSTER,
+    pal: { o: '#2a160c', b: '#8a5a3e', l: '#b07c58', d: '#5e3a26', w: '#f6e6d0', e: '#120a06', E: '#ffffff', k: '#e89aa0', n: '#ff8a9a', m: '#4a2a18', p: '#e89aa0' },
   },
   {
-    id: 'fawn', name: 'Fern Fawn', night: 2, wants: 'earthy', also: ['glow', 'sweet'],
-    blurb: 'Grows a new sprig on its antlers every spring. Prefers food that tastes of the forest floor.',
-    rows: overlay(overlay(GHOST, ['...v........v...', '..vv.v....v.vv..', '...vv......vv...', '....v......v....']),
-      ['......s.........', '..........s.....', '................', '.....s.....s....'], 11),
-    pal: { o: '#3a2514', b: '#c8935a', l: '#e8bd86', d: '#9a6a3e', e: '#1a0e08', w: '#3a2514', c: '#f2a0a0', v: '#7bc47f', s: '#f5dcb4' },
+    id: 'moss-frog', name: 'Moss Frog', night: 2, wants: 'earthy', also: ['glow', 'sweet'],
+    blurb: 'So mossy that it gets mistaken for a rock. Prefers food that tastes of the forest floor.',
+    rows: overlay(FROG, ['.....d....d.....', '...d....d....d..'], 6),
+    pal: { o: '#1e2a14', b: '#6a8f4a', l: '#9fbf6a', d: '#3e5e2a', w: '#ffffff', e: '#10180a', c: '#e89a8a', m: '#1e2a14', y: '#d8c890' },
   },
   {
-    id: 'frog', name: 'Pond Frog', night: 3, wants: 'cool', also: ['earthy', 'sweet'],
-    blurb: 'Comes up from the lily pond on the warmest nights, looking for something cool.',
-    rows: overlay(overlay(GHOST, ['...ooo....ooo...', '..owewo..owewo..', '..obbbo..obbbo..'], 1),
-      ['..obbbbbbbbbbo..', '..obbbbbbbbbbo..'], 8),
-    pal: { o: '#123218', b: '#5fb06a', l: '#9ae09a', d: '#3f8a4a', e: '#0d1a10', w: '#123218', c: '#f08a9a' },
+    id: 'snow-hamster', name: 'Snow Hamster', night: 3, wants: 'cool', also: ['earthy', 'sweet'], glow: '#d8f4ff',
+    blurb: 'A winter dwarf hamster that only comes out when frost is on the lanterns. Likes everything a little chilly.',
+    rows: overlay(HAMSTER, ['.......gg.......', '.......gg.......', '.......gg.......'], 4),
+    pal: { o: '#2a3444', b: '#eef2f8', l: '#ffffff', d: '#b0bccc', w: '#ffffff', e: '#141a24', E: '#ffffff', k: '#f0b0b8', n: '#ff9aa8', m: '#7a8698', p: '#f0b0b8', g: '#8a96a8' },
   },
 ];
 
@@ -160,7 +175,7 @@ let mode = 'title';              // title | play | summary | end
 let night = 0, coins = 0, coinsAtStart = 0, total = 0, timeLeft = 0, spawnIn = 0;
 let spirits = [];                // { type, slot, x, y, req[], patience, max, state, t, phase }
 let target = null, basket = [], particles = [], t = 0;
-const met = new Set(JSON.parse(localStorage.getItem('lm-met') || '[]'));
+const met = new Set(JSON.parse(localStorage.getItem('lm-met-2') || '[]'));
 const cover = new URLSearchParams(location.search).has('cover');
 
 const unlockedItems = () => ITEMS.filter(i => i.night <= night + 1);
@@ -365,7 +380,7 @@ function give() {
     burst(s.x, s.y + 10, '#e2bd72'); burst(s.x, s.y + 10, '#ff9ab8', 8);
     floatText(s.x, s.y - 6, '+' + earned);
     const id = SPIRITS[s.type].id;
-    if (!met.has(id)) { met.add(id); localStorage.setItem('lm-met', JSON.stringify([...met])); setTimeout(() => floatText(s.x, s.y - 30, 'New bestiary entry!'), 300); }
+    if (!met.has(id)) { met.add(id); localStorage.setItem('lm-met-2', JSON.stringify([...met])); setTimeout(() => floatText(s.x, s.y - 30, 'New bestiary entry!'), 300); }
     target = null;
   } else {
     s.patience = Math.max(.5, s.patience - 3); s.state = 'oops'; s.t = 0; sfx.bad();

@@ -101,9 +101,10 @@ M = {
     'moon': mat('Moon', '#f4ecc8', 0.5, '#f4ecc8', 3.0),
     'bag': mat('Backpack', '#5a6e3a', 0.8, vary='#4a5c30', scale=6),
     'strap': mat('Strap', '#2e3a22', 0.8),
-    'cat': mat('Cat Fur', '#c87a3e', 0.9, vary='#e8a46a', scale=10),
-    'cat_dark': mat('Cat Stripes', '#7a4422', 0.9),
-    'eye': mat('Cat Eye', '#9ae07a', 0.3, '#9ae07a', 3.0),
+    'cat': mat('Cat Fur', '#d99250', 0.85, vary='#b8703a', scale=9, grain=True),
+    'cat_dark': mat('Cat Dark', '#3a2214', 0.9),
+    'cat_pink': mat('Cat Pink', '#d9868a', 0.6),
+    'whisker': mat('Whisker', '#e9e4d2', 0.5),
     'bin': mat('Bin', '#3c5a4a', 0.6, vary='#2c4238', scale=6),
     'cup': mat('Paper Cup', '#e9e4d2', 0.7),
     'wire': mat('Wire', '#101018', 0.6),
@@ -208,7 +209,7 @@ shelter.append(add('cube', 'Timetable', (SX + 0.81, SY + 0.25, 1.45), (0.006, 0.
 for i in range(6):
     shelter.append(add('cube', 'Timetable Row', (SX + 0.805, SY + 0.25 + J(0.01), 1.7 - i * 0.09), (0.003, 0.22 * random.uniform(0.6, 1), 0.012), material=M['metal']))
 # bench with uneven slats
-for i, z in enumerate((0.48, 0.56)):
+for i, z in enumerate((0.53, 0.535)):
     shelter.append(bevel(add('cube', 'Bench Slat', (SX + 0.45 + i * 0.12, SY + J(0.02), z + J(0.006)), (0.06, 1.2, 0.025), (deg(J(0.8)), 0, deg(J(0.8))), material=M['wood']), 0.008))
 for i in range(3):
     shelter.append(bevel(add('cube', 'Bench Back Slat', (SX + 0.72, SY + J(0.02), 0.75 + i * 0.13), (0.02, 1.2, 0.04), (0, deg(J(1)), deg(J(0.6))), material=M['wood']), 0.008))
@@ -224,29 +225,66 @@ for name, loc, sc, m in (('Backpack', (BX, BY, 0.78), (0.13, 0.19, 0.21), 'bag')
     o = bevel(add('cube', name, loc, sc, (deg(-4), deg(-7), deg(12)), material=M[m]), min(sc) * 0.6, 3)
     shelter.append(o)
 
-# a cat curled up asleep on the bench
-CX, CY, CZ = SX + 0.42, SY + 0.55, 0.62
-cat = []
-cat.append(add('uv_sphere', 'Cat Body', (CX, CY, CZ + 0.06), (0.17, 0.11, 0.08), (0, 0, deg(18)), material=M['cat'], segments=16, ring_count=10))
-cat.append(add('uv_sphere', 'Cat Head', (CX - 0.07, CY - 0.13, CZ + 0.08), (0.075, 0.07, 0.06), (0, deg(-8), deg(30)), material=M['cat'], segments=14, ring_count=8))
-for side in (-1, 1):
-    ear = add('cone', 'Cat Ear', (CX - 0.07 + side * 0.035, CY - 0.155, CZ + 0.13), (0.022, 0.018, 0.035), (deg(15), deg(side * 18), 0), material=M['cat'], vertices=4)
-    cat.append(ear)
-for i in range(3):   # stripes
-    cat.append(add('uv_sphere', 'Cat Stripe', (CX + 0.02 + i * 0.05, CY + 0.01 - i * 0.01, CZ + 0.125), (0.012, 0.09, 0.012), (0, 0, deg(18)), material=M['cat_dark'], segments=8, ring_count=4))
-tail = curve('Cat Tail', [(CX + 0.15, CY + 0.06, CZ + 0.04), (CX + 0.12, CY + 0.17, CZ + 0.03), (CX - 0.02, CY + 0.15, CZ + 0.03), (CX - 0.12, CY + 0.05, CZ + 0.035)], 0.022, M['cat'])
-cat.append(tail)
-for side in (-1, 1):   # sleepy, half-open eyes catch the lamp
-    cat.append(add('uv_sphere', 'Cat Eye', (CX - 0.135, CY - 0.155 + side * 0.028, CZ + 0.095), (0.004, 0.012, 0.004), material=M['eye'], segments=8, ring_count=4))
-for o in cat:   # soft fur: smooth shading, then scale the whole cat up a touch around its center
-    if o.type == 'MESH':
-        for poly in o.data.polygons: poly.use_smooth = True
-cat_root = bpy.data.objects.new('Cat', None); cat_root.location = (CX, CY, CZ); scene.collection.objects.link(cat_root)
-bpy.context.view_layer.update()   # make cat_root.matrix_world valid before parenting
-for o in cat:
-    o.parent = cat_root; o.matrix_parent_inverse = cat_root.matrix_world.inverted()
-cat_root.scale = (1.35, 1.35, 1.35)
-shelter += cat + [cat_root]
+# a tabby cat curled up asleep on the bench.
+# The body and head are metaballs so they melt into one soft shape instead of
+# reading as separate spheres; ears, face details, whiskers and tail are added on top.
+CX, CY, CZ = SX + 0.52, SY + 0.5, 0.56           # sitting on the seat
+CAT_HEADING = deg(-118)                          # head turned three-quarters toward the close-up camera
+
+
+def build_cat():
+    root = bpy.data.objects.new('Cat', None)
+    root.location = (CX, CY, CZ); root.rotation_euler = (0, 0, CAT_HEADING)
+    scene.collection.objects.link(root)
+    parts = [root]
+
+    def child(o):
+        o.parent = root; parts.append(o); return o
+
+    mb = bpy.data.metaballs.new('Cat Body'); mb.resolution = 0.012; mb.render_resolution = 0.006; mb.threshold = 0.6
+    body = bpy.data.objects.new('Cat Body', mb); scene.collection.objects.link(body); child(body)
+    body.data.materials.append(M['cat'])
+    # (x forward toward the head, y to the side, z up, radius); visible size is about 0.58 x radius
+    for x, y, z, r in ((-0.13, 0.02, 0.085, 0.16), (-0.04, 0.0, 0.09, 0.17), (0.05, -0.01, 0.085, 0.15),   # curled back
+                       (-0.14, 0.06, 0.08, 0.13),                                                         # haunch
+                       (0.16, -0.02, 0.125, 0.15),                                                        # head resting low
+                       (0.18, 0.022, 0.105, 0.07), (0.18, -0.062, 0.105, 0.07),                           # cheeks
+                       (0.225, -0.02, 0.1, 0.05),                                                         # muzzle
+                       (0.19, 0.035, 0.03, 0.045), (0.2, -0.07, 0.03, 0.045)):                            # tucked front paws
+        e = mb.elements.new(); e.type = 'BALL'; e.co = (x, y, z); e.radius = r
+
+    for side in (1, -1):
+        ey = -0.02 + side * 0.048
+        ear = child(add('cone', 'Cat Ear', (0, 0, 0), (0.04, 0.026, 0.05), material=M['cat'], vertices=12))
+        ear.location = (0.15, ey, 0.205); ear.rotation_euler = (deg(side * -22), deg(-12), 0)
+        inner = child(add('cone', 'Cat Inner Ear', (0, 0, 0), (0.026, 0.008, 0.034), material=M['cat_pink'], vertices=10))
+        inner.location = (0.165, ey, 0.2); inner.rotation_euler = (deg(side * -22), deg(-12), 0)
+        # closed eyes: short dark creases
+        lid = child(add('uv_sphere', 'Cat Closed Eye', (0, 0, 0), (0.004, 0.017, 0.003), material=M['cat_dark'], segments=10, ring_count=6))
+        lid.location = (0.236, -0.02 + side * 0.032, 0.135); lid.rotation_euler = (deg(side * 14), deg(-20), 0)
+        for k, dz in enumerate((0.004, -0.004, -0.011)):   # whiskers fan out from the muzzle
+            child(curve('Cat Whisker', [(0.248, -0.02 + side * 0.018, 0.1 + dz),
+                                        (0.27, -0.02 + side * 0.06, 0.102 + dz * 2),
+                                        (0.278, -0.02 + side * (0.1 + k * 0.006), 0.096 + dz * 3)], 0.0012, M['whisker']))
+    nose = child(add('uv_sphere', 'Cat Nose', (0, 0, 0), (0.008, 0.011, 0.007), material=M['cat_pink'], segments=10, ring_count=6))
+    nose.location = (0.255, -0.02, 0.112)
+
+    # tail wraps around the side facing the camera and ends over the front paws, thinning toward the tip
+    pts = [(-0.21, 0.04, 0.05), (-0.23, -0.06, 0.04), (-0.15, -0.13, 0.035), (-0.03, -0.15, 0.03), (0.09, -0.135, 0.03), (0.18, -0.1, 0.035)]
+    cd = bpy.data.curves.new('Cat Tail', 'CURVE'); cd.dimensions = '3D'; cd.bevel_depth = 0.028; cd.bevel_resolution = 3; cd.use_fill_caps = True
+    sp = cd.splines.new('NURBS'); sp.points.add(len(pts) - 1); sp.use_endpoint_u = True; sp.order_u = 3
+    for i, pt in enumerate(pts):
+        sp.points[i].co = (*pt, 1); sp.points[i].radius = 1.0 - 0.55 * i / (len(pts) - 1)
+    tail = bpy.data.objects.new('Cat Tail', cd); tail.data.materials.append(M['cat']); scene.collection.objects.link(tail)
+    child(tail)
+
+    for o in parts:
+        if o.type == 'MESH':
+            for poly in o.data.polygons: poly.use_smooth = True
+    return parts
+
+cat = build_cat()
+shelter += cat
 
 # hanging paper lantern under the roof
 shelter.append(add('cylinder', 'Lantern Cord', (SX - 0.3, SY - 0.5, 2.2), (0.006, 0.006, 0.25), material=M['metal'], vertices=6))
@@ -386,7 +424,7 @@ for _ in range(40):
     cx, cy = random.choice(((LX, LY), (SX + 1.2, SY), (7.5, -4), (7.8, 4)))
     fx.append(add('ico_sphere', 'Firefly', (cx + J(2.2), cy + J(2.5), random.uniform(0.3, 2.4)), (0.022,) * 3, material=M['fly'], subdivisions=1))
 # keep fireflies out of the close-up's line of sight to the cat
-_cam, _cat = Vector((3.75, -0.75, 0.92)), Vector((CX, CY, CZ + 0.1))
+_cam, _cat = Vector((3.85, -0.6, 0.9)), Vector((CX, CY, CZ + 0.1))
 for f in [f for f in fx if f.name.startswith('Firefly')]:
     v = f.location - _cam; d = _cat - _cam; t_ = max(0, min(1, v.dot(d) / d.length_squared))
     if (v - d * t_).length < 0.45: bpy.data.objects.remove(f); fx.remove(f)
@@ -443,7 +481,7 @@ def camera(name, loc, target, lens, roll=0.0, focus=None, fstop=2.8):
 
 cams = {
     'hero': camera('Cam Hero', (-1.9, -8.6, 1.35), (4.8, 0.9, 1.55), 32, roll=-1.2, focus=(SX, SY, 1.0), fstop=4),
-    'close': camera('Cam Close', (3.75, -0.75, 0.92), (5.35, 0.3, 0.74), 42, roll=1.0, focus=(CX - 0.1, CY - 0.15, CZ + 0.1), fstop=2.0),
+    'close': camera('Cam Close', (3.85, -0.6, 0.9), (5.42, 0.36, 0.68), 50, roll=1.0, focus=(CX - 0.09, CY - 0.12, CZ + 0.11), fstop=2.2),
     'overview': camera('Cam Overview', (-9, -14, 11), (4.2, 0.5, 0.6), 35),
 }
 
@@ -528,10 +566,12 @@ except Exception as e: print('POST SKIPPED', e)
 bpy.ops.wm.save_as_mainfile(filepath=os.path.join(HERE, 'night_bus_stop.blend'))
 
 os.makedirs(OUT, exist_ok=True)
-for key in ('hero', 'close'):
+for key in (('close',) if os.environ.get('ONLY_CLOSE') else ('hero', 'close')):
     scene.camera = cams[key]
     r.filepath = os.path.join(OUT, f'bus_stop_{key}.png')
     bpy.ops.render.render(write_still=True)
+
+if os.environ.get('ONLY_CLOSE'): sys.exit(0)
 
 # clay breakdown: workbench with cavity shading shows the modeling
 scene.render.engine = 'BLENDER_WORKBENCH'
