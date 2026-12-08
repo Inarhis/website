@@ -127,7 +127,7 @@ PAGES = [
     dict(
         slug='lantern-market', title='Lantern Market', plain='Lantern Market', cover='images/web/LanternMarket.jpg',
         desc='Cozy browser game about running a stall at a forest night market. Spirits ask for items through picture bubbles, and the player combines matching items before their patience runs out.',
-        intro='<strong>Lantern Market</strong> is a cozy browser game about running a stall at a forest night market. Hamster and frog spirits arrive with picture requests, and the player combines items whose icons match before each spirit’s patience runs out. It runs on an HTML5 canvas at 320 × 180, every sprite is drawn from code, and it plays with a mouse, touch, or keyboard.',
+        intro='<strong>Lantern Market</strong> is a cozy browser game about running a stall at a forest night market. Ghostly hamster and frog spirits float up with picture requests, and the player combines items whose icons match before each spirit’s patience runs out. It runs on an HTML5 canvas at 320 × 180, every sprite is drawn from code, and it plays with a mouse, touch, or keyboard.',
         info=[('Year', '2026'), ('Role', 'Game Designer · Pixel Artist · Programmer'), ('Tools', 'HTML5 Canvas · JavaScript · Web Audio')],
         play=('../games/lantern-market/index.html', '▶ Play in Browser'),
         sections=[
@@ -139,6 +139,8 @@ PAGES = [
           <li><strong>Pacing across three nights.</strong> Each night adds one item and one spirit, raises the moonstone goal (12, 22, 32), shortens patience, and makes two icon orders more common.</li>
           <li><strong>Forgiving failure.</strong> A wrong order costs 3 seconds of patience instead of ending the order, and a missed goal replays only that night.</li>
           <li><strong>Feedback.</strong> Correct orders get a chime, a hop and a particle burst. Wrong orders get a low tone and a shake. Score text sits in an HTML layer over the canvas so it stays crisp at any size.</li>
+          <li><strong>Spirit look.</strong> Each spirit is a hamster or frog with a wispy ghost tail instead of feet. It is drawn slightly see-through with a soft colored glow, and two tail frames alternate so it flutters as it hovers.</li>
+          <li><strong>Spooky music.</strong> The soundtrack is synthesized live with Web Audio: a low, slowly breathing drone, a music-box melody in A minor with an echo, and an occasional ghostly whistle. It starts on the first tap and follows the mute button.</li>
           <li><strong>Collection.</strong> Serving a spirit for the first time unlocks its bestiary page, which is saved between visits.</li>
         </ul>'''),
         ],

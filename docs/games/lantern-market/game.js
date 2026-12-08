@@ -30,7 +30,6 @@ function overlay(base, layer, top = 0) {
 // Two base bodies: a round hamster and a wide pond frog
 const HAMSTER = [
   '................',
-  '................',
   '...oo......oo...',
   '..okko....okko..',
   '..obbbbbbbbbbo..',
@@ -43,11 +42,11 @@ const HAMSTER = [
   'obbwwwwwwwwwwbbo',
   'obbwwppwwppwwbbo',
   'obdbwwwwwwwwbdbo',
-  '.oddbbbbbbbbddo.',
-  '..opoooooooopo..',
+  '.obdbbbbbbbbdbo.',
+  '.obobbobbobbobo.',
+  '..o.oo.oo.oo.o..',
 ];
 const FROG = [
-  '................',
   '................',
   '...ooo....ooo...',
   '..owwwo..owwwo..',
@@ -61,40 +60,45 @@ const FROG = [
   'obbbbyyyyyybbbbo',
   'obbbyyyyyyyybbbo',
   'obdbyyyyyyyybdbo',
-  '.oddbbbbbbbbddo.',
-  'oooo..oooo..oooo',
+  '.obdbbbbbbbbdbo.',
+  '.obobbobbobbobo.',
+  '..o.oo.oo.oo.o..',
 ];
+
+// Spirits have a wispy tail instead of feet; frame 2 shifts the wisps so it flutters
+const TAIL_B = ['.oobbobbobbobbo.', '..oo.oo.oo.oo...'];
+const tailB = rows => rows.slice(0, -2).concat(TAIL_B);
 
 const SPIRITS = [
   {
-    id: 'honey-hamster', name: 'Honey Hamster', night: 1, wants: 'warm', also: ['sweet', 'glow'],
-    blurb: 'Stuffs its cheeks with anything warm and hurries home before it cools. Pays in sunflower seeds it swears are moonstones.',
+    id: 'honey-hamster', name: 'Honey Hamster', night: 1, wants: 'warm', also: ['sweet', 'glow'], glow: '#ffc070',
+    blurb: 'The ghost of a hamster who never finished its last sunflower seed. Still stuffs its see-through cheeks with anything warm.',
     rows: HAMSTER,
-    pal: { o: '#3a2010', b: '#e0a050', l: '#f6cf8a', d: '#b07434', w: '#fff4e2', e: '#1a0e08', E: '#ffffff', k: '#f0a0a8', n: '#ff8a9a', m: '#8a4a2a', p: '#f0a0a8' },
+    pal: { o: '#5a3a5a', b: '#f2c890', l: '#fff0cc', d: '#c89a70', w: '#fff8ee', e: '#3a1a40', E: '#ffe8a0', k: '#f0a0b8', n: '#ff8aa8', m: '#8a5a6a', p: '#f0a0b8' },
   },
   {
-    id: 'lantern-frog', name: 'Lantern Frog', night: 1, wants: 'glow', also: ['sweet', 'cool'], glow: '#fff3c0',
-    blurb: 'Its belly glows softly when it is happy, so it collects anything that shines. Croaks once to say thank you.',
+    id: 'lantern-frog', name: 'Lantern Frog', night: 1, wants: 'glow', also: ['sweet', 'cool'], glow: '#d8ffb0',
+    blurb: 'A will-o’-the-wisp that took the shape of a frog. Travellers who follow its glowing belly end up back at the market.',
     rows: FROG,
-    pal: { o: '#14301a', b: '#7cc46a', l: '#b8f09a', d: '#4e8f44', w: '#ffffff', e: '#10201a', c: '#ff9aa8', m: '#14301a', y: '#fff0a0' },
+    pal: { o: '#1e3a3a', b: '#a8e8a0', l: '#e0ffd0', d: '#70b48a', w: '#f4fff0', e: '#2ad0c0', c: '#ffb0c0', m: '#1e3a3a', y: '#fff8b0' },
   },
   {
-    id: 'cocoa-hamster', name: 'Cocoa Hamster', night: 1, wants: 'sweet', also: ['warm', 'earthy'],
-    blurb: 'The oldest regular at the market. Always orders something sweet and naps on the counter while it waits.',
+    id: 'cocoa-hamster', name: 'Cocoa Hamster', night: 1, wants: 'sweet', also: ['warm', 'earthy'], glow: '#e0a0ff',
+    blurb: 'Has haunted the market for a hundred years. Floats through the counter to nap on the till and always orders something sweet.',
     rows: HAMSTER,
-    pal: { o: '#2a160c', b: '#8a5a3e', l: '#b07c58', d: '#5e3a26', w: '#f6e6d0', e: '#120a06', E: '#ffffff', k: '#e89aa0', n: '#ff8a9a', m: '#4a2a18', p: '#e89aa0' },
+    pal: { o: '#3a1e4a', b: '#b48aa0', l: '#d8b8c8', d: '#86607a', w: '#f4e8f0', e: '#1a0a24', E: '#f0c0ff', k: '#e89ac0', n: '#ff8ab0', m: '#5a3a5a', p: '#e89ac0' },
   },
   {
-    id: 'moss-frog', name: 'Moss Frog', night: 2, wants: 'earthy', also: ['glow', 'sweet'],
-    blurb: 'So mossy that it gets mistaken for a rock. Prefers food that tastes of the forest floor.',
-    rows: overlay(FROG, ['.....d....d.....', '...d....d....d..'], 6),
-    pal: { o: '#1e2a14', b: '#6a8f4a', l: '#9fbf6a', d: '#3e5e2a', w: '#ffffff', e: '#10180a', c: '#e89a8a', m: '#1e2a14', y: '#d8c890' },
+    id: 'moss-frog', name: 'Moss Frog', night: 2, wants: 'earthy', also: ['glow', 'sweet'], glow: '#90e0a0',
+    blurb: 'Rises from the bog on foggy nights, dripping pond weed. Prefers food that tastes of the forest floor.',
+    rows: overlay(FROG, ['.....d....d.....', '...d....d....d..'], 5),
+    pal: { o: '#1a2e24', b: '#7aa878', l: '#b4dca0', d: '#4a7a58', w: '#f0fff0', e: '#c8ff60', c: '#e8a0a0', m: '#1a2e24', y: '#d8e0b0' },
   },
   {
-    id: 'snow-hamster', name: 'Snow Hamster', night: 3, wants: 'cool', also: ['earthy', 'sweet'], glow: '#d8f4ff',
-    blurb: 'A winter dwarf hamster that only comes out when frost is on the lanterns. Likes everything a little chilly.',
-    rows: overlay(HAMSTER, ['.......gg.......', '.......gg.......', '.......gg.......'], 4),
-    pal: { o: '#2a3444', b: '#eef2f8', l: '#ffffff', d: '#b0bccc', w: '#ffffff', e: '#141a24', E: '#ffffff', k: '#f0b0b8', n: '#ff9aa8', m: '#7a8698', p: '#f0b0b8', g: '#8a96a8' },
+    id: 'snow-hamster', name: 'Snow Hamster', night: 3, wants: 'cool', also: ['earthy', 'sweet'], glow: '#b0e8ff',
+    blurb: 'A cold little phantom that leaves frost on the lanterns wherever it floats. Likes everything a little chilly.',
+    rows: overlay(HAMSTER, ['.......gg.......', '.......gg.......', '.......gg.......'], 3),
+    pal: { o: '#2a3444', b: '#eef2f8', l: '#ffffff', d: '#b0bccc', w: '#ffffff', e: '#1a2a40', E: '#a0f0ff', k: '#f0b0c8', n: '#ff9ab0', m: '#7a8698', p: '#f0b0c8', g: '#90a8c8' },
   },
 ];
 
@@ -132,7 +136,7 @@ const NIGHTS = [
 const SLOTS = [72, 160, 248];
 
 // Build sprite canvases once
-SPIRITS.forEach(s => { s.img = makeSprite(s.rows, s.pal); s.big = makeSprite(s.rows, s.pal, 4); });
+SPIRITS.forEach(s => { s.img = makeSprite(s.rows, s.pal); s.img2 = makeSprite(tailB(s.rows), s.pal); s.big = makeSprite(s.rows, s.pal, 4); });
 Object.values(TAGS).forEach(t => { t.img = makeSprite(t.rows, t.pal); t.url = makeSprite(t.rows, t.pal, 3).toDataURL(); });
 ITEMS.forEach(i => { i.url = makeSprite(i.rows, i.pal, 4).toDataURL(); });
 
@@ -266,9 +270,11 @@ function drawSpirit(s) {
   if (s.state === 'happy') { y -= Math.round(Math.abs(Math.sin(s.t * 9)) * 6 * Math.max(0, 1 - s.t)) + Math.max(0, s.t - .9) * 60; a = Math.max(0, 1.6 - s.t); }
   if (s.state === 'sad') { y += s.t * 18; a = Math.max(0, 1 - s.t / 1.1); }
   if (s.state === 'oops') { x += Math.round(Math.sin(s.t * 50) * 2 * Math.max(0, 1 - s.t * 2.5)); }
+  y += 1 - Math.round(Math.abs(Math.sin(t * 1.3 + s.phase)) * 2);   // spirits drift up and down a little
   ctx.globalAlpha = a;
-  if (T.glow) glowDot(x, y + 24, 30, T.glow, .22 + Math.sin(t * 3) * .05);
-  ctx.drawImage(T.img, Math.round(x - 24), Math.round(y), 48, 48);
+  if (T.glow) glowDot(x, y + 26, 34, T.glow, .4 + Math.sin(t * 3 + s.phase) * .08);
+  ctx.globalAlpha = a * (.84 + Math.sin(t * 2 + s.phase) * .06);   // a little see-through, flickering
+  ctx.drawImage(Math.sin(t * 5 + s.phase) > 0 ? T.img : T.img2, Math.round(x - 24), Math.round(y), 48, 48);
   ctx.globalAlpha = 1;
   if (s.state !== 'wait' && s.state !== 'oops' && s.state !== 'enter') return;
 
@@ -483,9 +489,101 @@ $('book-x').addEventListener('click', () => book.close());
 // so a click whose target is the dialog element can only be on the backdrop)
 book.addEventListener('click', e => { if (e.target === book) book.close(); });
 book.addEventListener('close', () => $('btn-book').focus());
+// ---------------------------------------------------------------------------
+// Spooky background music, all synthesized: a low wavering drone, a slow
+// music-box melody in A minor with an echo, and the odd ghostly whistle.
+// Starts on the first tap or key press (browsers block audio before that).
+// ---------------------------------------------------------------------------
+const N = n => 440 * 2 ** ((n - 69) / 12);   // MIDI note number to Hz
+// two phrases, 16 beats each; null is a rest. The D# and G# give it an uneasy pull.
+const MELODY = [
+  [69, null, 72, 76, 75, null, 76, 72, 71, null, 68, null, 69, null, null, null],
+  [64, null, 65, 64, 63, null, 64, null, 72, 71, 69, 68, 69, null, null, null],
+];
+const BASS = [45, 45, 41, 40];   // A, A, F, E: one per 8 beats
+let music = null;
+
+function startMusic() {
+  if (muted || music || document.body.classList.contains('cover')) return;
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    if (actx.state === 'suspended') actx.resume();
+    const now = actx.currentTime;
+    const out = actx.createGain();
+    out.gain.setValueAtTime(0, now); out.gain.linearRampToValueAtTime(.55, now + 4);
+    out.connect(actx.destination);
+
+    // echo for the melody
+    const echo = actx.createDelay(1.5), fb = actx.createGain(), dark = actx.createBiquadFilter();
+    echo.delayTime.value = .63; fb.gain.value = .42; dark.type = 'lowpass'; dark.frequency.value = 1400;
+    echo.connect(dark).connect(fb).connect(echo); dark.connect(out);
+
+    // drone: two slightly detuned low saws through a slowly breathing filter
+    const droneF = actx.createBiquadFilter(), droneG = actx.createGain(), lfo = actx.createOscillator(), lfoG = actx.createGain();
+    droneF.type = 'lowpass'; droneF.frequency.value = 260; droneF.Q.value = 6;
+    lfo.frequency.value = .06; lfoG.gain.value = 120; lfo.connect(lfoG).connect(droneF.frequency);
+    droneG.gain.value = .045; droneF.connect(droneG).connect(out);
+    const oscs = [lfo];
+    for (const f of [N(33), N(33) * 1.007, N(40) * .997]) {
+      const o = actx.createOscillator(); o.type = 'sawtooth'; o.frequency.value = f; o.connect(droneF); oscs.push(o);
+    }
+    oscs.forEach(o => o.start());
+
+    music = { out, echo, oscs, beat: 0, timer: 0, next: now + .2 };
+    music.timer = setInterval(scheduleMusic, 100);
+  } catch { music = null; }
+}
+
+// music-box note: a bell-like triangle plus a quiet octave, long fade, sent dry and into the echo
+function bell(freq, at, vol = .05, len = 1.6) {
+  const g = actx.createGain();
+  g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(vol, at + .008); g.gain.exponentialRampToValueAtTime(.0001, at + len);
+  g.connect(music.out); g.connect(music.echo);
+  [[freq, 'triangle', 1], [freq * 2, 'sine', .35]].forEach(([f, type, v]) => {
+    const o = actx.createOscillator(), og = actx.createGain();
+    o.type = type; o.frequency.value = f; og.gain.value = v;
+    o.connect(og).connect(g); o.start(at); o.stop(at + len + .05);
+  });
+}
+
+// a ghostly whistle that slides between two notes with a shaky vibrato
+function whistle(at) {
+  const o = actx.createOscillator(), g = actx.createGain(), vib = actx.createOscillator(), vg = actx.createGain();
+  const a = N(81 + [0, 3, -2][Math.floor(Math.random() * 3)]);
+  o.type = 'sine'; o.frequency.setValueAtTime(a, at); o.frequency.exponentialRampToValueAtTime(a * .75, at + 2.6);
+  vib.frequency.value = 5.5; vg.gain.value = a * .012; vib.connect(vg).connect(o.frequency);
+  g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(.018, at + .8); g.gain.linearRampToValueAtTime(0, at + 2.8);
+  o.connect(g); g.connect(music.out); g.connect(music.echo);
+  o.start(at); vib.start(at); o.stop(at + 3); vib.stop(at + 3);
+}
+
+const BEAT = .42;   // seconds per beat: slow and drifting
+function scheduleMusic() {
+  if (!music) return;
+  while (music.next < actx.currentTime + .3) {   // schedule a little ahead so timing stays steady
+    const b = music.beat, phrase = MELODY[Math.floor(b / 16) % 2], note = phrase[b % 16];
+    if (note) bell(N(note), music.next, .045);
+    if (b % 8 === 0) bell(N(BASS[(b / 8) % 4]), music.next, .05, 3.2);
+    if (b % 64 === 40) whistle(music.next);
+    music.beat++; music.next += BEAT;
+  }
+}
+
+function stopMusic() {
+  if (!music) return;
+  const m = music, now = actx.currentTime; music = null;
+  clearInterval(m.timer);
+  m.out.gain.cancelScheduledValues(now); m.out.gain.setValueAtTime(m.out.gain.value, now); m.out.gain.linearRampToValueAtTime(0, now + .6);
+  setTimeout(() => { m.oscs.forEach(o => { try { o.stop(); } catch { /* already stopped */ } }); m.out.disconnect(); }, 800);
+}
+addEventListener('pointerdown', startMusic);
+addEventListener('keydown', startMusic);
+// pause the music when the tab is hidden, pick it back up when it returns
+document.addEventListener('visibilitychange', () => { if (document.hidden) stopMusic(); });
+
 const soundBtn = $('btn-sound');
 const syncSound = () => { soundBtn.setAttribute('aria-pressed', muted); soundBtn.setAttribute('aria-label', muted ? 'Unmute sound' : 'Mute sound'); };
-soundBtn.addEventListener('click', () => { muted = !muted; localStorage.setItem('lm-muted', muted ? '1' : '0'); syncSound(); });
+soundBtn.addEventListener('click', () => { muted = !muted; localStorage.setItem('lm-muted', muted ? '1' : '0'); syncSound(); if (muted) stopMusic(); else startMusic(); });
 syncSound();
 
 cv.addEventListener('pointerdown', e => {
