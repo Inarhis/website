@@ -3,6 +3,7 @@
    requests; combine items whose icons match the bubble before their patience
    runs out. Three nights, new items and spirits each night, and a bestiary. */
 'use strict';
+if (new URLSearchParams(location.search).has('embed')) document.documentElement.classList.add('embed');
 
 // ---------------------------------------------------------------------------
 // Pixel art: each sprite is a grid of characters mapped to a palette
@@ -460,7 +461,13 @@ $('shelf').addEventListener('click', e => { const b = e.target.closest('.item');
 $('btn-give').addEventListener('click', give);
 $('btn-clear').addEventListener('click', clearBasket);
 $('btn-book').addEventListener('click', openBook);
-$('book-close').addEventListener('click', () => $('book').close());
+const book = $('book');
+$('book-close').addEventListener('click', () => book.close());
+$('book-x').addEventListener('click', () => book.close());
+// clicking the dark area around the bestiary closes it too (the dialog itself has no padding,
+// so a click whose target is the dialog element can only be on the backdrop)
+book.addEventListener('click', e => { if (e.target === book) book.close(); });
+book.addEventListener('close', () => $('btn-book').focus());
 const soundBtn = $('btn-sound');
 const syncSound = () => { soundBtn.setAttribute('aria-pressed', muted); soundBtn.setAttribute('aria-label', muted ? 'Unmute sound' : 'Mute sound'); };
 soundBtn.addEventListener('click', () => { muted = !muted; localStorage.setItem('lm-muted', muted ? '1' : '0'); syncSound(); });

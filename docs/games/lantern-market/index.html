@@ -13,6 +13,7 @@
   <script src="game.js" defer></script>
 </head>
 <body>
+  <a class="exit" id="exit" href="../../projects/lantern-market.html">◀ Back to portfolio</a>
   <div class="game" id="game">
     <div class="hud">
       <span class="hud-item"><b>Night</b> <span id="hud-night">1</span>/3</span>
@@ -43,11 +44,18 @@
       <div class="panel" id="panel"></div>
     </div>
 
-    <dialog class="book" id="book">
-      <h2>Spirit Bestiary</h2>
-      <p class="sub">Serve a spirit to learn about it.</p>
-      <div class="entries" id="entries"></div>
-      <button class="act" id="book-close" type="button">Close</button>
+    <dialog class="book" id="book" aria-labelledby="book-title">
+      <div class="book-head">
+        <h2 id="book-title">Spirit Bestiary</h2>
+        <button class="x" id="book-x" type="button" aria-label="Close bestiary">✕</button>
+      </div>
+      <div class="book-body">
+        <p class="sub">Serve a spirit to learn about it.</p>
+        <div class="entries" id="entries"></div>
+      </div>
+      <div class="book-foot">
+        <button class="act give" id="book-close" type="button">◀ Back to the market</button>
+      </div>
     </dialog>
   </div>
 </body>

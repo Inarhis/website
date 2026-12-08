@@ -131,7 +131,7 @@ PAGES = [
         info=[('Year', '2026'), ('Role', 'Game Designer · Pixel Artist · Programmer'), ('Tools', 'HTML5 Canvas · JavaScript · Web Audio')],
         play=('../games/lantern-market/index.html', '▶ Play in Browser'),
         sections=[
-            embed('Play it here', '../games/lantern-market/index.html', 'Lantern Market game',
+            embed('Play it here', '../games/lantern-market/index.html?embed=1', 'Lantern Market game',
                   'Tap a spirit, add up to two items whose icons match its bubble, then press Give. Keys: 1 to 5 add items, Enter gives, arrow keys switch spirits.'),
             text_section('Design breakdown', '''<ul class="case-list">
           <li><strong>Core loop.</strong> Read a request, build an order from up to two items, serve it before the patience bar empties. Exact matches pay 2 moonstones per icon plus a speed bonus of up to 3.</li>
@@ -177,7 +177,7 @@ PAGES = [
           <li>Show only creatures you have not read yet.</li>
           <li>On a phone, open the Fox Spirit and get back to the list.</li>
         </ul>'''),
-            embed('Try the prototype', '../prototypes/bestiary/index.html', 'Bestiary UI prototype',
+            embed('Try the prototype', '../prototypes/bestiary/index.html?embed=1', 'Bestiary UI prototype',
                   'Click a creature to open its page, or use the arrow keys and Enter.'),
         ],
     ),

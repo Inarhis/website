@@ -82,6 +82,10 @@
     .facts dt { font-weight: 600; color: var(--ink-soft); }
     .stamp { position: absolute; right: 8px; bottom: 8px; transform: rotate(-8deg); border: 2px solid var(--stamp); color: var(--stamp); background: #efe4ccd9; font: 700 .75rem 'Poppins', sans-serif; letter-spacing: .1em; padding: .1rem .5rem; border-radius: 3px; }
 
+    .exit { display: inline-block; margin: 0 auto .8rem; max-width: 1120px; font-weight: 600; font-size: .85rem; color: #e9dcb4; text-decoration: none; transition: transform .2s var(--ease), color .2s; }
+    .exit:hover { color: #fff; transform: translateX(-3px); }
+    .exit-row { max-width: 1120px; margin: 0 auto; }
+    html.embed .exit-row { display: none; }
     @media (max-width: 760px) {
       .journal { grid-template-columns: 1fr; }
       .journal::after { display: none; }
@@ -96,6 +100,7 @@
   </style>
 </head>
 <body>
+  <div class="exit-row"><a class="exit" href="../../projects/bestiary-ui.html">◀ Back to the case study</a></div>
   <main class="journal" id="journal">
     <section class="page left" aria-label="Bestiary index">
       <div class="head">
@@ -110,6 +115,7 @@
   </main>
 
   <script>
+    if (new URLSearchParams(location.search).has('embed')) document.documentElement.classList.add('embed');
     // Sample entries built on the Walk With Us concept art
     const ART = '../../images/web/';
     const ENTRIES = [
