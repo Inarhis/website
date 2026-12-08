@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lantern Market</title>
+  <meta name="theme-color" content="#0d0b26" />
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;700;800&amp;display=swap" />
+  <link rel="stylesheet" href="game.css" />
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <div class="game" id="game">
+    <div class="hud">
+      <span class="hud-item"><b>Night</b> <span id="hud-night">1</span>/3</span>
+      <span class="hud-item"><b>Moonstones</b> <span id="hud-coins">0</span> / <span id="hud-goal">12</span></span>
+      <span class="hud-item time"><span class="time-bar"><i id="hud-time"></i></span></span>
+      <span class="hud-btns">
+        <button class="mini" id="btn-book" type="button" aria-label="Open bestiary">Bestiary</button>
+        <button class="mini" id="btn-sound" type="button" aria-label="Mute sound" aria-pressed="false">♪</button>
+      </span>
+    </div>
+
+    <div class="stagewrap">
+      <canvas id="screen" width="320" height="180" aria-label="Lantern Market play area. Spirits wait at the stall with picture requests."></canvas>
+      <div class="floats" id="floats" aria-hidden="true"></div>
+    </div>
+
+    <div class="counter">
+      <div class="shelf" id="shelf" aria-label="Items on the shelf"></div>
+      <div class="basket-row">
+        <div class="basket" id="basket" aria-live="polite" aria-label="Basket"></div>
+        <button class="act" id="btn-clear" type="button">Clear</button>
+        <button class="act give" id="btn-give" type="button">Give ▶</button>
+      </div>
+      <p class="hint" id="hint">Tap a spirit, then match the icons in its bubble. Keys: 1 to 5 add items, Enter gives, Backspace clears, ◀ ▶ switch spirit.</p>
+    </div>
+
+    <div class="overlay" id="overlay" hidden>
+      <div class="panel" id="panel"></div>
+    </div>
+
+    <dialog class="book" id="book">
+      <h2>Spirit Bestiary</h2>
+      <p class="sub">Serve a spirit to learn about it.</p>
+      <div class="entries" id="entries"></div>
+      <button class="act" id="book-close" type="button">Close</button>
+    </dialog>
+  </div>
+</body>
+</html>

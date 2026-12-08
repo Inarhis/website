@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Walk With Us: Bestiary UI Prototype</title>
+  <meta name="theme-color" content="#1d1712" />
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;family=Lora:ital,wght@0,600;0,700;1,500&amp;display=swap" />
+  <style>
+    :root {
+      --desk: #1d1712; --paper: #efe4cc; --paper-2: #e4d5b6; --line: #c9b48e;
+      --ink: #3a2c22; --ink-soft: #6b5a48; --teal: #2f7f7a; --stamp: #a8432f; --gold: #c8973e;
+      --ease: cubic-bezier(.22, 1, .36, 1);
+    }
+    * { box-sizing: border-box; margin: 0; }
+    html, body { height: 100%; }
+    body { background: radial-gradient(circle at 50% 30%, #2b221b, var(--desk) 70%); color: var(--ink); font: 400 15px/1.55 'Poppins', system-ui, sans-serif; padding: clamp(8px, 3vw, 32px); }
+    button { font: inherit; color: inherit; cursor: pointer; }
+    h1, h2, h3 { font-family: 'Lora', Georgia, serif; }
+
+    .journal {
+      max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      background: var(--paper); box-shadow: 0 0 0 1px #00000040, 0 24px 60px #00000080;
+      border-radius: 6px; overflow: hidden; position: relative;
+    }
+    .journal::after { content: ''; position: absolute; top: 0; bottom: 0; left: calc(46.5% - 1px); width: 2px; background: linear-gradient(#0000, #00000026 20%, #00000026 80%, #0000); pointer-events: none; }
+    .page { padding: clamp(1rem, 3vw, 2rem); min-width: 0; }
+    .page.left { background: linear-gradient(90deg, var(--paper), var(--paper-2)); }
+    .page.right { background: linear-gradient(90deg, var(--paper-2) 0, var(--paper) 6%); }
+
+    .head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+    .head h1 { font-size: 1.7rem; }
+    .progress { font-size: .82rem; color: var(--ink-soft); display: flex; align-items: center; gap: .5rem; }
+    .progress .bar { width: 90px; height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; }
+    .progress .bar i { display: block; height: 100%; background: var(--teal); }
+
+    .tabs { display: flex; gap: .4rem; margin: 1rem 0 1.1rem; flex-wrap: wrap; }
+    .tab { border: 1.5px solid var(--line); background: transparent; padding: .3rem .85rem; border-radius: 99px; font-size: .82rem; font-weight: 600; color: var(--ink-soft); transition: background-color .25s var(--ease), color .25s var(--ease), border-color .25s var(--ease); }
+    .tab:hover { border-color: var(--ink-soft); color: var(--ink); }
+    .tab[aria-selected="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; }
+    .card {
+      position: relative; display: grid; gap: .4rem; padding: .45rem .45rem .6rem; text-align: left;
+      background: #f6eedb; border: 1.5px solid var(--line); border-radius: 4px;
+      transition: transform .3s var(--ease), box-shadow .3s var(--ease), border-color .3s var(--ease);
+    }
+    .card:hover { transform: translateY(-3px); box-shadow: 0 6px 14px #3a2c2233; }
+    .card:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
+    .card[aria-selected="true"] { border-color: var(--teal); box-shadow: 0 0 0 2px var(--teal); }
+    .card .art { aspect-ratio: 1; border-radius: 2px; overflow: hidden; background: #2a221c; }
+    .card img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s var(--ease); }
+    .card:hover img { transform: scale(1.05); }
+    .card .name { font-weight: 600; font-size: .85rem; line-height: 1.2; }
+    .card .kind { font-size: .72rem; color: var(--ink-soft); }
+    .card.locked .art { display: grid; place-items: center; background: repeating-linear-gradient(45deg, #d8c8a6 0 6px, #e2d4b4 6px 12px); }
+    .card.locked .art span { font: 700 2rem 'Lora', serif; color: #b29c76; }
+    .card .new { position: absolute; top: .3rem; right: .3rem; background: var(--stamp); color: #fff; font-size: .62rem; font-weight: 700; letter-spacing: .06em; padding: .1rem .4rem; border-radius: 2px; transition: opacity .3s, transform .3s var(--ease); }
+    .card .new.gone { opacity: 0; transform: scale(.6); }
+    .hint { margin-top: 1rem; font-size: .75rem; color: var(--ink-soft); }
+    .hint kbd { font: 600 .7rem 'Poppins', sans-serif; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 3px; padding: 0 .3rem; background: #f6eedb; }
+
+    /* Detail page */
+    .detail { animation: turn .45s var(--ease); }
+    @keyframes turn { from { opacity: 0; transform: translateX(14px); } }
+    .back { display: none; border: 0; background: none; font-weight: 600; color: var(--teal); padding: 0; margin-bottom: .8rem; }
+    .plate { position: relative; border: 6px solid #f8f1e1; box-shadow: 0 0 0 1.5px var(--line), 0 8px 20px #3a2c2240; transform: rotate(-.6deg); background: #2a221c; }
+    .plate img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+    .plate.locked img { filter: brightness(0) sepia(1) opacity(.55); }
+    .tape { position: absolute; width: 70px; height: 20px; background: #e9dcb4cc; top: -10px; box-shadow: 0 1px 2px #0002; }
+    .tape.l { left: 12px; transform: rotate(-8deg); } .tape.r { right: 12px; transform: rotate(7deg); }
+    .detail h2 { font-size: clamp(1.5rem, 3vw, 2rem); margin: 1.1rem 0 .15rem; }
+    .chips { display: flex; gap: .4rem; flex-wrap: wrap; margin-bottom: .8rem; }
+    .chip { font-size: .72rem; font-weight: 600; padding: .12rem .55rem; border-radius: 99px; background: #2f7f7a1f; color: var(--teal); border: 1px solid #2f7f7a55; }
+    .chip.found { background: #a8432f14; color: var(--stamp); border-color: #a8432f44; }
+    .detail p { color: var(--ink); }
+    .notes { margin-top: 1rem; padding: .8rem 1rem; background: repeating-linear-gradient(#0000 0 1.45rem, #c9b48e66 1.45rem calc(1.45rem + 1px)); background-position: 0 .8rem; border-left: 3px solid var(--stamp); font-family: 'Lora', serif; font-style: italic; font-weight: 500; line-height: 1.45rem; color: var(--ink-soft); }
+    .facts { display: grid; grid-template-columns: auto 1fr; gap: .25rem 1rem; margin-top: 1rem; font-size: .88rem; }
+    .facts dt { font-weight: 600; color: var(--ink-soft); }
+    .stamp { position: absolute; right: 8px; bottom: 8px; transform: rotate(-8deg); border: 2px solid var(--stamp); color: var(--stamp); background: #efe4ccd9; font: 700 .75rem 'Poppins', sans-serif; letter-spacing: .1em; padding: .1rem .5rem; border-radius: 3px; }
+
+    @media (max-width: 760px) {
+      .journal { grid-template-columns: 1fr; }
+      .journal::after { display: none; }
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .journal.reading .left { display: none; }
+      .journal:not(.reading) .right { display: none; }
+      .back { display: inline-block; }
+      .page.right { background: var(--paper); }
+      .hint { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+  </style>
+</head>
+<body>
+  <main class="journal" id="journal">
+    <section class="page left" aria-label="Bestiary index">
+      <div class="head">
+        <h1>Courier's Bestiary</h1>
+        <div class="progress" aria-label="3 of 6 creatures discovered"><span class="bar"><i id="prog"></i></span><span id="prog-text"></span></div>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Filter entries" id="tabs"></div>
+      <div class="grid" role="listbox" aria-label="Creatures" id="grid"></div>
+      <p class="hint">Use <kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd> to browse and <kbd>Enter</kbd> to read an entry.</p>
+    </section>
+    <section class="page right" aria-live="polite" id="detail"></section>
+  </main>
+
+  <script>
+    // Sample entries built on the Walk With Us concept art
+    const ART = '../../images/web/';
+    const ENTRIES = [
+      { id: 'bear', name: 'Bear Spirit', kind: 'Companion', group: 'companion', img: 'Bear.jpg', found: 'Forest path',
+        text: 'A companion spirit that stands for resilience and emotional strength. It waits between the tree trunks, and only its face catches the light.',
+        notes: 'Stayed with me until the path opened up again.', facts: { Temperament: 'Calm, protective', 'Meet it': 'After the first night in the forest' } },
+      { id: 'gem', name: 'Gem Entity', kind: 'Memory spirit', group: 'spirit', img: 'Gem.jpg', found: 'Canyon mine',
+        text: 'A spirit born from fragmented memories, standing for clarity and rebirth. It rests in an ore cart, glowing green against the dull canyon.',
+        notes: 'The glow got brighter when I remembered the town.', facts: { Temperament: 'Quiet, curious', 'Meet it': 'Deep in the canyon mine' } },
+      { id: 'fox', name: 'Fox Spirit', kind: 'Trickster', group: 'companion', img: 'Fox.jpg', found: 'Old town',
+        text: 'A trickster companion that leads the courier through hidden areas and moral choices. Its cool teal glow stands out from the warm, faded town.',
+        notes: 'Never takes the main road. Worth following anyway.', facts: { Temperament: 'Playful, sly', 'Meet it': 'Side streets of the old town' } },
+      { id: 'u1', locked: true, group: 'spirit', hint: 'Heard near the cemetery at dusk.' },
+      { id: 'u2', locked: true, group: 'companion', hint: 'Tracks lead toward the canyon rim.' },
+      { id: 'u3', locked: true, group: 'spirit', hint: 'Something hums under the town bridge.' },
+    ];
+    const FILTERS = [['all', 'All'], ['companion', 'Companions'], ['spirit', 'Spirits'], ['new', 'New']];
+    const seen = new Set();
+    let filter = 'all', selected = 'bear';
+    const $ = id => document.getElementById(id);
+
+    function list() {
+      return ENTRIES.filter(e => filter === 'all' || (filter === 'new' ? !e.locked && !seen.has(e.id) : e.group === filter));
+    }
+
+    function renderTabs() {
+      $('tabs').innerHTML = FILTERS.map(([k, label]) =>
+        `<button class="tab" role="tab" aria-selected="${k === filter}" data-f="${k}">${label}</button>`).join('');
+    }
+
+    function renderGrid() {
+      const items = list();
+      $('grid').innerHTML = items.map(e => e.locked
+        ? `<button class="card locked" role="option" data-id="${e.id}" aria-selected="${e.id === selected}" tabindex="${e.id === selected ? 0 : -1}" aria-label="Undiscovered creature">
+             <span class="art"><span>?</span></span><span class="name">???</span><span class="kind">Undiscovered</span></button>`
+        : `<button class="card" role="option" data-id="${e.id}" aria-selected="${e.id === selected}" tabindex="${e.id === selected ? 0 : -1}" aria-label="${e.name}, ${e.kind}">
+             <span class="art"><img src="${ART + e.img}" alt=""></span><span class="name">${e.name}</span><span class="kind">${e.kind}</span>
+             <span class="new ${seen.has(e.id) ? 'gone' : ''}">NEW</span></button>`).join('')
+        || '<p class="kind">Nothing new right now.</p>';
+      if (!items.some(e => e.id === selected) && items[0]) items[0] && $('grid').querySelector('.card')?.setAttribute('tabindex', 0);
+      const found = ENTRIES.filter(e => !e.locked).length;
+      $('prog').style.width = (found / ENTRIES.length * 100) + '%';
+      $('prog-text').textContent = `${found} / ${ENTRIES.length} found`;
+    }
+
+    function renderDetail() {
+      const e = ENTRIES.find(x => x.id === selected);
+      if (!e) return;
+      $('detail').innerHTML = e.locked
+        ? `<div class="detail"><button class="back" data-back>◀ All entries</button>
+             <div class="plate locked"><span class="tape l"></span><span class="tape r"></span><img src="${ART}Cemetary.jpg" alt=""></div>
+             <h2>Undiscovered</h2><div class="chips"><span class="chip">Not yet seen</span></div>
+             <p>${e.hint}</p><div class="notes">Keep exploring to fill in this page.</div></div>`
+        : `<div class="detail"><button class="back" data-back>◀ All entries</button>
+             <div class="plate"><span class="tape l"></span><span class="tape r"></span><img src="${ART + e.img}" alt="${e.name} concept art">${seen.has(e.id) ? '' : '<span class="stamp">NEW ENTRY</span>'}</div>
+             <h2>${e.name}</h2>
+             <div class="chips"><span class="chip">${e.kind}</span><span class="chip found">Found: ${e.found}</span></div>
+             <p>${e.text}</p>
+             <dl class="facts">${Object.entries(e.facts).map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>
+             <div class="notes">${e.notes}</div></div>`;
+    }
+
+    function select(id, read = false) {
+      selected = id;
+      renderDetail();
+      const e = ENTRIES.find(x => x.id === id);
+      if (e && !e.locked) setTimeout(() => { seen.add(id); renderGrid(); focusSelected(); }, 900);
+      renderGrid(); focusSelected();
+      if (read) { $('journal').classList.add('reading'); $('detail').querySelector('.back')?.focus(); }
+    }
+    function focusSelected() {
+      if ($('journal').classList.contains('reading')) return;
+      const el = $('grid').querySelector(`[data-id="${selected}"]`);
+      if (el && document.activeElement?.closest('#grid')) el.focus();
+    }
+
+    $('tabs').addEventListener('click', ev => {
+      const b = ev.target.closest('[data-f]'); if (!b) return;
+      filter = b.dataset.f; renderTabs(); renderGrid();
+    });
+    $('grid').addEventListener('click', ev => {
+      const c = ev.target.closest('.card'); if (c) select(c.dataset.id, true);
+    });
+    $('detail').addEventListener('click', ev => {
+      if (ev.target.closest('[data-back]')) { $('journal').classList.remove('reading'); $('grid').querySelector(`[data-id="${selected}"]`)?.focus(); }
+    });
+    $('grid').addEventListener('keydown', ev => {
+      const cards = [...$('grid').querySelectorAll('.card')];
+      const i = cards.indexOf(document.activeElement); if (i < 0) return;
+      const cols = getComputedStyle($('grid')).gridTemplateColumns.split(' ').length;
+      const move = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: cols, ArrowUp: -cols }[ev.key];
+      if (move) {
+        ev.preventDefault();
+        const n = cards[Math.min(cards.length - 1, Math.max(0, i + move))];
+        selected = n.dataset.id; renderDetail(); renderGrid();
+        $('grid').querySelector(`[data-id="${selected}"]`).focus();
+        const e = ENTRIES.find(x => x.id === selected);
+        if (e && !e.locked) setTimeout(() => { seen.add(e.id); const b = $('grid').querySelector(`[data-id="${e.id}"] .new`); b && b.classList.add('gone'); }, 900);
+      }
+    });
+
+    renderTabs(); renderGrid(); renderDetail();
+    setTimeout(() => { seen.add('bear'); const b = $('grid').querySelector('[data-id="bear"] .new'); b && b.classList.add('gone'); }, 1400);
+  </script>
+</body>
+</html>

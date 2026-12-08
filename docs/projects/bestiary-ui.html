@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bestiary UI Case Study | Jianne Soto</title>
+  <meta name="description" content="UI case study for the Walk With Us bestiary, the courier’s only guide through a haunted forest: wireframes, a two-page journal layout, and a working prototype." />
+  <link rel="canonical" href="https://inarhis.com/projects/bestiary-ui.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Bestiary UI Case Study | Jianne Soto" />
+  <meta property="og:description" content="UI case study for the Walk With Us bestiary, the courier’s only guide through a haunted forest: wireframes, a two-page journal layout, and a working prototype." />
+  <meta property="og:url" content="https://inarhis.com/projects/bestiary-ui.html" />
+  <meta property="og:image" content="https://inarhis.com/images/bestiary/final-desktop.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#0d0b26" />
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&amp;display=swap" />
+  <script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
+  <link rel="stylesheet" href="../style.css" />
+  <script src="../script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" aria-label="Main">
+    <a href="../index.html" class="logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="2" y="0" width="12" height="1" fill="#ffcf5a"/><rect x="1" y="1" width="14" height="1" fill="#ffcf5a"/><rect x="0" y="2" width="16" height="1" fill="#ffcf5a"/><rect x="0" y="3" width="16" height="1" fill="#ffcf5a"/><rect x="0" y="4" width="4" height="1" fill="#ffcf5a"/><rect x="4" y="4" width="3" height="1" fill="#1a1440"/><rect x="7" y="4" width="3" height="1" fill="#ffcf5a"/><rect x="10" y="4" width="3" height="1" fill="#1a1440"/><rect x="13" y="4" width="3" height="1" fill="#ffcf5a"/><rect x="0" y="5" width="5" height="1" fill="#ffcf5a"/><rect x="5" y="5" width="1" height="1" fill="#1a1440"/><rect x="6" y="5" width="3" height="1" fill="#ffcf5a"/><rect x="9" y="5" width="1" height="1" fill="#1a1440"/><rect x="10" y="5" width="3" height="1" fill="#ffcf5a"/><rect x="13" y="5" width="1" height="1" fill="#1a1440"/><rect x="14" y="5" width="2" height="1" fill="#ffcf5a"/><rect x="0" y="6" width="5" height="1" fill="#ffcf5a"/><rect x="5" y="6" width="1" height="1" fill="#1a1440"/><rect x="6" y="6" width="3" height="1" fill="#ffcf5a"/><rect x="9" y="6" width="1" height="1" fill="#1a1440"/><rect x="10" y="6" width="6" height="1" fill="#ffcf5a"/><rect x="0" y="7" width="5" height="1" fill="#ffcf5a"/><rect x="5" y="7" width="1" height="1" fill="#1a1440"/><rect x="6" y="7" width="4" height="1" fill="#ffcf5a"/><rect x="10" y="7" width="3" height="1" fill="#1a1440"/><rect x="13" y="7" width="3" height="1" fill="#ffcf5a"/><rect x="0" y="8" width="5" height="1" fill="#ffcf5a"/><rect x="5" y="8" width="1" height="1" fill="#1a1440"/><rect x="6" y="8" width="7" height="1" fill="#ffcf5a"/><rect x="13" y="8" width="1" height="1" fill="#1a1440"/><rect x="14" y="8" width="2" height="1" fill="#ffcf5a"/><rect x="0" y="9" width="2" height="1" fill="#ffcf5a"/><rect x="2" y="9" width="1" height="1" fill="#1a1440"/><rect x="3" y="9" width="2" height="1" fill="#ffcf5a"/><rect x="5" y="9" width="1" height="1" fill="#1a1440"/><rect x="6" y="9" width="3" height="1" fill="#ffcf5a"/><rect x="9" y="9" width="1" height="1" fill="#1a1440"/><rect x="10" y="9" width="3" height="1" fill="#ffcf5a"/><rect x="13" y="9" width="1" height="1" fill="#1a1440"/><rect x="14" y="9" width="2" height="1" fill="#ffcf5a"/><rect x="0" y="10" width="3" height="1" fill="#ffcf5a"/><rect x="3" y="10" width="2" height="1" fill="#1a1440"/><rect x="5" y="10" width="5" height="1" fill="#ffcf5a"/><rect x="10" y="10" width="3" height="1" fill="#1a1440"/><rect x="13" y="10" width="3" height="1" fill="#ffcf5a"/><rect x="0" y="11" width="16" height="1" fill="#ffcf5a"/><rect x="0" y="12" width="16" height="1" fill="#ffcf5a"/><rect x="0" y="13" width="1" height="1" fill="#ffcf5a"/><rect x="1" y="13" width="14" height="1" fill="#d9a630"/><rect x="15" y="13" width="1" height="1" fill="#ffcf5a"/><rect x="1" y="14" width="14" height="1" fill="#d9a630"/><rect x="2" y="15" width="13" height="1" fill="#d9a630"/></svg>Jianne Soto</a>
+    <ul class="nav-links">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="../projects.html" class="active" aria-current="page">Projects</a></li>
+      <li><a href="../resume.html">Resume</a></li>
+      <li><a href="../contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <main id="main">
+    <!-- PROJECT CONTENT -->
+    <article class="project-page px light">
+      <a class="crumb" href="../projects.html">◀ All projects</a>
+
+      <header class="project-hero">
+        <div class="hero-text">
+          <h1>Walk With Us: Bestiary UI</h1>
+          <p class="project-intro"><strong>The bestiary</strong> is the courier’s only guide in <em>Walk With Us</em>, so it has to be quick to scan in the middle of a scene and pleasant to read when the player stops to look. This case study follows it from two wireframe directions to a working journal-style prototype that uses the game’s concept art.</p>
+          <dl class="project-info"><dt>Year</dt><dd>2026</dd><dt>Role</dt><dd>UX/UI Designer</dd><dt>Tools</dt><dd>HTML · CSS · JavaScript</dd></dl>
+          <div class="buttons">
+            <a href="../prototypes/bestiary/" class="eh-btn">▶ Try the Prototype</a>
+          </div>
+        </div>
+        <div class="main-image">
+          <img src="../images/bestiary/final-desktop.jpg" alt="Walk With Us: Bestiary UI cover image" width="1440" height="900" fetchpriority="high" />
+        </div>
+      </header>
+
+      <section class="case-block">
+        <h2 class="eh-subtitle">The problem</h2>
+        <p class="case-text">Players meet creatures one at a time while crossing the forest, and need to check what a creature is and where it was found without losing their place. A plain list hides everything behind a full-screen page, which makes comparing creatures slow.</p>
+        <ul class="case-list">
+          <li><strong>Goal 1:</strong> find any discovered creature in two actions or fewer.</li>
+          <li><strong>Goal 2:</strong> show progress and undiscovered entries without spoiling them.</li>
+          <li><strong>Goal 3:</strong> work with a mouse, touch, and the keyboard, and fit the game’s hand-drawn mood.</li>
+        </ul>
+      </section>
+
+      <section class="viewer-section">
+        <h2 class="eh-subtitle">Wireframes</h2>
+        <div class="viewer" data-viewer>
+          <div class="stage">
+          <figure class="slide is-active" data-i="0">
+            <button class="shot" type="button" aria-label="Enlarge: Version A: List and Detail"><img src="../images/bestiary/wireframe-a.svg" alt="Version A: List and Detail: A scrolling list opens each creature full screen. Simple to build, but every entry takes the player away from the index." width="1200" height="750" loading="eager" decoding="async" /></button>
+            <figcaption><span class="count">1 / 2</span><strong>Version A: List and Detail</strong><span class="desc">A scrolling list opens each creature full screen. Simple to build, but every entry takes the player away from the index.</span></figcaption>
+          </figure>
+          <figure class="slide" data-i="1">
+            <button class="shot" type="button" aria-label="Enlarge: Version B: Journal Spread"><img src="../images/bestiary/wireframe-b.svg" alt="Version B: Journal Spread: The index and the open entry sit side by side like two pages of a field journal, so players can compare creatures without backtracking. This is the direction I took forward." width="1200" height="750" loading="lazy" decoding="async" /></button>
+            <figcaption><span class="count">2 / 2</span><strong>Version B: Journal Spread</strong><span class="desc">The index and the open entry sit side by side like two pages of a field journal, so players can compare creatures without backtracking. This is the direction I took forward.</span></figcaption>
+          </figure>
+          </div>
+        <div class="viewer-bar">
+          <button class="nav-btn" type="button" data-step="-1" aria-label="Previous image">◀</button>
+          <div class="thumbs"><button class="thumb is-active" type="button" data-i="0" aria-label="Show Version A: List and Detail" aria-current="true"><img src="../images/bestiary/wireframe-a.svg" alt="" loading="lazy" decoding="async" /></button><button class="thumb" type="button" data-i="1" aria-label="Show Version B: Journal Spread"><img src="../images/bestiary/wireframe-b.svg" alt="" loading="lazy" decoding="async" /></button></div>
+          <button class="nav-btn" type="button" data-step="1" aria-label="Next image">▶</button>
+        </div>
+        </div>
+      </section>
+
+      <section class="viewer-section">
+        <h2 class="eh-subtitle">Final design</h2>
+        <div class="viewer" data-viewer>
+          <div class="stage">
+          <figure class="slide is-active" data-i="0">
+            <button class="shot" type="button" aria-label="Enlarge: Desktop Journal Spread"><img src="../images/bestiary/final-desktop.jpg" alt="Desktop Journal Spread: Filter tabs, a progress bar, and a three-column grid on the left page. The open entry shows the concept art as a taped photo, tags for type and location, quick facts, and a handwritten field note." width="1440" height="900" loading="eager" decoding="async" /></button>
+            <figcaption><span class="count">1 / 2</span><strong>Desktop Journal Spread</strong><span class="desc">Filter tabs, a progress bar, and a three-column grid on the left page. The open entry shows the concept art as a taped photo, tags for type and location, quick facts, and a handwritten field note.</span></figcaption>
+          </figure>
+          <figure class="slide" data-i="1">
+            <button class="shot" type="button" aria-label="Enlarge: Mobile Layout"><img src="../images/bestiary/final-mobile.jpg" alt="Mobile Layout: On phones the spread becomes two screens: the index, then the entry with a back link, using the same components." width="390" height="844" loading="lazy" decoding="async" /></button>
+            <figcaption><span class="count">2 / 2</span><strong>Mobile Layout</strong><span class="desc">On phones the spread becomes two screens: the index, then the entry with a back link, using the same components.</span></figcaption>
+          </figure>
+          </div>
+        <div class="viewer-bar">
+          <button class="nav-btn" type="button" data-step="-1" aria-label="Previous image">◀</button>
+          <div class="thumbs"><button class="thumb is-active" type="button" data-i="0" aria-label="Show Desktop Journal Spread" aria-current="true"><img src="../images/bestiary/final-desktop.jpg" alt="" loading="lazy" decoding="async" /></button><button class="thumb" type="button" data-i="1" aria-label="Show Mobile Layout"><img src="../images/bestiary/final-mobile.jpg" alt="" loading="lazy" decoding="async" /></button></div>
+          <button class="nav-btn" type="button" data-step="1" aria-label="Next image">▶</button>
+        </div>
+        </div>
+      </section>
+
+      <section class="case-block">
+        <h2 class="eh-subtitle">Design decisions</h2>
+        <ul class="case-list">
+          <li><strong>Locked entries stay visible</strong> as hatched cards with a hint about where to look, so the grid doubles as a checklist.</li>
+          <li><strong>NEW badges fade</strong> once an entry has been looked at, and a New filter collects unread pages.</li>
+          <li><strong>Keyboard and controller style navigation:</strong> arrow keys move through the grid and update the open page live, and Enter opens the entry.</li>
+          <li><strong>Paper, ink, and one accent color</strong> (the Fox Spirit’s teal) keep the UI calm next to the dark concept art.</li>
+        </ul>
+      </section>
+
+      <section class="case-block">
+        <h2 class="eh-subtitle">Playtest plan</h2>
+        <p class="case-text">Next step: test the prototype with five players using these tasks, and note time on task and where people hesitate.</p>
+        <ul class="case-list">
+          <li>Find out where the Gem Entity was found.</li>
+          <li>Tell how many creatures are still undiscovered.</li>
+          <li>Show only creatures you have not read yet.</li>
+          <li>On a phone, open the Fox Spirit and get back to the list.</li>
+        </ul>
+      </section>
+
+      <section class="case-block">
+        <h2 class="eh-subtitle">Try the prototype</h2>
+        <p class="gallery-note">Click a creature to open its page, or use the arrow keys and Enter.</p>
+        <div class="embed"><iframe src="../prototypes/bestiary/" title="Bestiary UI prototype" loading="lazy"></iframe></div>
+      </section>
+
+      <nav class="project-end" aria-label="More projects">
+        <a href="../projects.html" class="back-link">◀ Back to Projects</a>
+        <a href="night-bus-stop.html" class="eh-btn next-btn">Next: Night Bus Stop ▶</a>
+      </nav>
+    </article>
+  </main>
+
+  <div class="footer-space" aria-hidden="true"></div>
+  <footer class="site-footer">
+    <div class="forest" aria-hidden="true"></div>
+    <div class="inner">
+      <span class="thanks"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 7 6" width="16" height="14" shape-rendering="crispEdges" aria-hidden="true"><rect x="1" y="0" width="2" height="1" fill="#ff6b7d"/><rect x="4" y="0" width="2" height="1" fill="#ff6b7d"/><rect x="0" y="1" width="7" height="1" fill="#ff6b7d"/><rect x="0" y="2" width="7" height="1" fill="#ff6b7d"/><rect x="1" y="3" width="5" height="1" fill="#ff6b7d"/><rect x="2" y="4" width="3" height="1" fill="#ff6b7d"/><rect x="3" y="5" width="1" height="1" fill="#ff6b7d"/></svg> Thanks for playing</span>
+      <span>&copy; <span data-year>2026</span> Jianne Soto</span>
+    </div>
+  </footer>
+</body>
+</html>
