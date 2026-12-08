@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
 
 /* ==========================================================
    ROOT VARIABLES — night-forest game palette
@@ -128,7 +127,6 @@ h1::after, .year-title::after {
   margin: 3rem auto;
   max-width: 850px;
   text-align: center;
-  animation: appear .5s steps(5) both;
 }
 
 /* ==========================================================
@@ -158,7 +156,7 @@ h1::after, .year-title::after {
     0 -4px 0 0 var(--b), 0 4px 0 0 var(--b), -4px 0 0 0 var(--b), 4px 0 0 0 var(--b),
     4px 8px 0 0 var(--b), 8px 4px 0 0 var(--b),
     inset 4px 4px 0 0 rgba(255, 255, 255, .22), inset -4px -4px 0 0 rgba(0, 0, 0, .18);
-  transition: transform .08s steps(2);
+  transition: transform .18s cubic-bezier(.2,.8,.3,1);
 }
 .back-link { background: var(--panel-2); color: var(--ink); }
 .btn:hover, .eh-btn:hover, .back-link:hover { transform: translate(-2px, -2px); }
@@ -190,7 +188,7 @@ h1::after, .year-title::after {
   padding-bottom: 1.5rem;
   text-decoration: none;
   color: var(--text);
-  transition: transform .1s steps(2);
+  transition: transform .25s cubic-bezier(.2,.8,.3,1);
 }
 .project-card:hover, .project-card:focus-visible { --b: var(--gold); transform: translate(-4px, -4px); outline: none; }
 .project-card img {
@@ -198,12 +196,13 @@ h1::after, .year-title::after {
   max-width: 500px;
   margin: 1.75rem auto 1.5rem;
   box-shadow: 0 0 0 4px var(--edge);
+  transition: box-shadow .25s ease;
 }
 .project-card:hover img { box-shadow: 0 0 0 4px var(--gold); }
 .project-title { font-size: 1.7rem; margin-bottom: .75rem; }
 .project-card p { padding: 0 1.75rem; font-size: .96rem; }
-.project-card .enter { display: inline-block; margin-top: 1rem; font-weight: 700; font-size: .9rem; letter-spacing: 1px; color: var(--muted); text-transform: uppercase; }
-.project-card:hover .enter, .project-card:focus-visible .enter { color: var(--gold); animation: blink .8s steps(2) infinite; }
+.project-card .enter { display: inline-block; margin-top: 1rem; font-weight: 700; font-size: .9rem; letter-spacing: 1px; color: var(--muted); text-transform: uppercase; transition: color .25s ease, transform .25s cubic-bezier(.2,.8,.3,1); }
+.project-card:hover .enter, .project-card:focus-visible .enter { color: var(--gold); transform: translateX(6px); }
 
 @media (max-width: 600px) { .project-card { width: 100%; } }
 
@@ -230,6 +229,7 @@ h1::after, .year-title::after {
 figure { display: flex; flex-direction: column; gap: .75rem; }
 
 .shot { display: block; width: 100%; border: 0; padding: 0; cursor: zoom-in; background: var(--night); box-shadow: 0 0 0 4px var(--edge); }
+.shot { transition: box-shadow .2s ease; }
 .shot:hover, .shot:focus-visible { box-shadow: 0 0 0 4px var(--gold); outline: none; }
 .shot img { width: 100%; aspect-ratio: 16 / 10; object-fit: contain; }
 .shot.square img { aspect-ratio: 1; object-fit: cover; }
@@ -324,6 +324,8 @@ figcaption strong { display: block; color: var(--gold); }
 ========================================================== */
 .lightbox { border: 0; padding: 8px; max-width: 94vw; max-height: 92vh; overflow: visible; background: var(--night); }
 .lightbox::backdrop { background: rgba(5, 4, 20, .9); }
+.lightbox[open] { animation: zoom-in .22s cubic-bezier(.2,.8,.3,1) both; }
+.lightbox[open]::backdrop { animation: fade .22s ease both; }
 .lightbox img { max-width: calc(94vw - 16px); max-height: 78vh; width: auto; margin: 0 auto; }
 .lightbox p { color: var(--ink); text-align: center; padding: .8rem .5rem .3rem; }
 .lightbox .close { position: fixed; top: 1rem; right: 1rem; margin: 0; }
@@ -333,6 +335,8 @@ figcaption strong { display: block; color: var(--gold); }
 ========================================================== */
 @keyframes appear { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 @keyframes blink { 50% { opacity: 0; } }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes zoom-in { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: none; } }
 @keyframes twinkle { 50% { opacity: .15; } }
 
 @media (prefers-reduced-motion: reduce) {
@@ -391,13 +395,18 @@ figcaption strong { display: block; color: var(--gold); }
 .viewer-section .gallery-note { margin: -.25rem 0 1rem; max-width: 72ch; text-align: left; }
 
 .viewer { padding: 1rem; background: var(--night); box-shadow: 0 0 0 2px var(--edge); }
-.stage .slide { display: none; }
-.stage .slide.is-active {
+/* All slides share one grid cell, so the viewer keeps the height of its tallest
+   slide and switching crossfades without moving anything on the page */
+.stage { display: grid; }
+.stage .slide {
+  grid-area: 1 / 1;
   display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
   gap: 1.5rem; align-items: center;
-  animation: appear .25s steps(3) both;
+  visibility: hidden; opacity: 0;
+  transition: opacity .3s ease, visibility 0s linear .3s;
 }
-.viewer.single .slide.is-active { grid-template-columns: minmax(0, 1fr); }
+.stage .slide.is-active { visibility: visible; opacity: 1; transition: opacity .3s ease; }
+.viewer.single .slide { grid-template-columns: minmax(0, 1fr); }
 .stage .shot { box-shadow: none; justify-self: center; }
 .stage .shot.square { max-width: 360px; }
 .stage figcaption { font-size: .93rem; }
@@ -412,6 +421,7 @@ figcaption strong { display: block; color: var(--gold); }
   background: var(--panel); opacity: .6;
   box-shadow: 0 0 0 2px var(--edge);
   scroll-snap-align: start;
+  transition: opacity .2s ease, box-shadow .2s ease;
 }
 .thumb img { width: 100%; height: 100%; object-fit: cover; }
 .thumb:hover, .thumb.is-active { opacity: 1; box-shadow: 0 0 0 3px var(--gold); }
@@ -419,10 +429,12 @@ figcaption strong { display: block; color: var(--gold); }
   flex: none; width: 44px; height: 44px; border: 0; cursor: pointer;
   font-size: 1rem; color: var(--ink); background: var(--panel-2);
   box-shadow: 0 0 0 2px var(--edge);
+  transition: color .2s ease, box-shadow .2s ease, transform .15s ease;
 }
+.nav-btn:active { transform: scale(.92); }
 .nav-btn:hover { color: var(--gold); box-shadow: 0 0 0 2px var(--gold); }
 @media (max-width: 760px) {
-  .stage .slide.is-active { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .stage .slide { grid-template-columns: minmax(0, 1fr); gap: 1rem; align-items: start; }
   .thumb { width: 70px; }
   .nav-btn { width: 40px; }
 }
@@ -431,3 +443,11 @@ figcaption strong { display: block; color: var(--gold); }
   display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem;
   margin-top: 2.75rem; padding-top: 1.5rem; border-top: 4px solid var(--edge);
 }
+
+/* ==========================================================
+   PAGE TRANSITIONS: quick crossfade between pages, nav stays put
+========================================================== */
+@view-transition { navigation: auto; }
+.navbar { view-transition-name: site-nav; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .18s; }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }

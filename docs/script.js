@@ -10,7 +10,12 @@ viewers.forEach(v => {
     slides.forEach((s, j) => s.classList.toggle('is-active', j === cur));
     thumbs.forEach((t, j) => {
       t.classList.toggle('is-active', j === cur);
-      if (j === cur) { t.setAttribute('aria-current', 'true'); t.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }
+      if (j === cur) {
+        t.setAttribute('aria-current', 'true');
+        // Slide the thumbnail strip (not the page) so the active thumb is centered
+        const strip = t.parentElement;
+        strip.scrollTo({ left: t.offsetLeft - strip.offsetLeft - (strip.clientWidth - t.offsetWidth) / 2, behavior: 'smooth' });
+      }
       else t.removeAttribute('aria-current');
     });
   };
