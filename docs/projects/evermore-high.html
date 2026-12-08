@@ -3,79 +3,114 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Mystery of Evermore High</title>
+  <title>The Mystery of Evermore High | Jianne Soto</title>
+  <meta name="description" content="Branching interactive narrative built in Twine. Players investigate corruption at a small-town high school, and their choices change the direction, tone, and ending of the story." />
+  <link rel="canonical" href="https://inarhis.com/projects/evermore-high.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="The Mystery of Evermore High | Jianne Soto" />
+  <meta property="og:description" content="Branching interactive narrative built in Twine. Players investigate corruption at a small-town high school, and their choices change the direction, tone, and ending of the story." />
+  <meta property="og:url" content="https://inarhis.com/projects/evermore-high.html" />
+  <meta property="og:image" content="https://inarhis.com/images/web/2022.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#0d0b26" />
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="../style.css" />
+  <script src="../script.js" defer></script>
 </head>
-
 <body>
-  <!-- NAVIGATION -->
-  <nav class="navbar">
-    <div class="logo">Portfolio</div>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" aria-label="Main">
+    <a href="../index.html" class="logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="2" y="0" width="12" height="1" fill="#ffcf5a"/><rect x="1" y="1" width="14" height="1" fill="#ffcf5a"/><rect x="0" y="2" width="16" height="1" fill="#ffcf5a"/><rect x="0" y="3" width="16" height="1" fill="#ffcf5a"/><rect x="0" y="4" width="4" height="1" fill="#ffcf5a"/><rect x="4" y="4" width="3" height="1" fill="#1a1440"/><rect x="7" y="4" width="3" height="1" fill="#ffcf5a"/><rect x="10" y="4" width="3" height="1" fill="#1a1440"/><rect x="13" y="4" width="3" height="1" fill="#ffcf5a"/><rect x="0" y="5" width="5" height="1" fill="#ffcf5a"/><rect x="5" y="5" width="1" height="1" fill="#1a1440"/><rect x="6" y="5" width="3" height="1" fill="#ffcf5a"/><rect x="9" y="5" width="1" height="1" fill="#1a1440"/><rect x="10" y="5" width="3" height="1" fill="#ffcf5a"/><rect x="13" y="5" width="1" height="1" fill="#1a1440"/><rect x="14" y="5" width="2" height="1" fill="#ffcf5a"/><rect x="0" y="6" width="5" height="1" fill="#ffcf5a"/><rect x="5" y="6" width="1" height="1" fill="#1a1440"/><rect x="6" y="6" width="3" height="1" fill="#ffcf5a"/><rect x="9" y="6" width="1" height="1" fill="#1a1440"/><rect x="10" y="6" width="6" height="1" fill="#ffcf5a"/><rect x="0" y="7" width="5" height="1" fill="#ffcf5a"/><rect x="5" y="7" width="1" height="1" fill="#1a1440"/><rect x="6" y="7" width="4" height="1" fill="#ffcf5a"/><rect x="10" y="7" width="3" height="1" fill="#1a1440"/><rect x="13" y="7" width="3" height="1" fill="#ffcf5a"/><rect x="0" y="8" width="5" height="1" fill="#ffcf5a"/><rect x="5" y="8" width="1" height="1" fill="#1a1440"/><rect x="6" y="8" width="7" height="1" fill="#ffcf5a"/><rect x="13" y="8" width="1" height="1" fill="#1a1440"/><rect x="14" y="8" width="2" height="1" fill="#ffcf5a"/><rect x="0" y="9" width="2" height="1" fill="#ffcf5a"/><rect x="2" y="9" width="1" height="1" fill="#1a1440"/><rect x="3" y="9" width="2" height="1" fill="#ffcf5a"/><rect x="5" y="9" width="1" height="1" fill="#1a1440"/><rect x="6" y="9" width="3" height="1" fill="#ffcf5a"/><rect x="9" y="9" width="1" height="1" fill="#1a1440"/><rect x="10" y="9" width="3" height="1" fill="#ffcf5a"/><rect x="13" y="9" width="1" height="1" fill="#1a1440"/><rect x="14" y="9" width="2" height="1" fill="#ffcf5a"/><rect x="0" y="10" width="3" height="1" fill="#ffcf5a"/><rect x="3" y="10" width="2" height="1" fill="#1a1440"/><rect x="5" y="10" width="5" height="1" fill="#ffcf5a"/><rect x="10" y="10" width="3" height="1" fill="#1a1440"/><rect x="13" y="10" width="3" height="1" fill="#ffcf5a"/><rect x="0" y="11" width="16" height="1" fill="#ffcf5a"/><rect x="0" y="12" width="16" height="1" fill="#ffcf5a"/><rect x="0" y="13" width="1" height="1" fill="#ffcf5a"/><rect x="1" y="13" width="14" height="1" fill="#d9a630"/><rect x="15" y="13" width="1" height="1" fill="#ffcf5a"/><rect x="1" y="14" width="14" height="1" fill="#d9a630"/><rect x="2" y="15" width="13" height="1" fill="#d9a630"/></svg>Jianne Soto</a>
     <ul class="nav-links">
       <li><a href="../index.html">Home</a></li>
-      <li><a href="../projects.html" class="active">Projects</a></li>
+      <li><a href="../projects.html" class="active" aria-current="page">Projects</a></li>
       <li><a href="../resume.html">Resume</a></li>
       <li><a href="../contact.html">Contact</a></li>
     </ul>
   </nav>
 
-  <!-- PROJECT CONTENT -->
-  <section class="project-page">
-    <h1>The Mystery of Evermore High</h1>
-    <p class="project-intro">
-      <strong>The Mystery of Evermore High</strong> is an interactive narrative game where players uncover hidden secrets and systemic corruption beneath the surface of a seemingly ordinary high school. Built in Twine, it uses branching dialogue, tension-building pacing, and player-driven consequences to immerse the user in an unfolding psychological mystery.
-    </p>
+  <main id="main">
+    <!-- PROJECT CONTENT -->
+    <article class="project-page px light">
+      <a class="crumb" href="../projects.html">◀ All projects</a>
 
-    <!-- TITLE IMAGE -->
-    <div class="main-image">
-      <img src="../images/2022.png" alt="Evermore High Title Screen" />
+      <header class="project-hero">
+        <div class="hero-text">
+          <h1>The Mystery of Evermore High</h1>
+          <p class="project-intro"><strong>The Mystery of Evermore High</strong> is an interactive narrative game built in Twine, where players uncover hidden secrets and corruption at a seemingly ordinary high school. I wrote the story and designed its structure, using branching paths, player choices, and interactive dialogue, and placed the decision points to build tension and lead to different consequences and endings. I also drew the character portraits.</p>
+          <dl class="project-info"><dt>Year</dt><dd>2022</dd><dt>Role</dt><dd>Writer · Narrative Designer · Visual Artist</dd><dt>Tools</dt><dd>Twine</dd></dl>
+          <div class="buttons">
+            <a href="../assets/EvermoreHigh.html" class="eh-btn" target="_blank" rel="noopener">▶ Play Game</a>
+          </div>
+        </div>
+        <div class="main-image">
+          <img src="../images/web/2022.jpg" alt="The Mystery of Evermore High title image" width="2879" height="1547" fetchpriority="high" />
+        </div>
+      </header>
+
+      <section class="viewer-section">
+        <h2 class="eh-subtitle">Character portraits</h2>
+        <p class="gallery-note">All five portraits use the same bust framing, clean line art, flat color, and a shared background, so the cast reads as one consistent set.</p>
+        <div class="viewer" data-viewer>
+          <div class="stage">
+          <figure class="slide is-active" data-i="0">
+            <button class="shot square" type="button" aria-label="Enlarge: Sam Nelson"><img src="../images/web/Sam.jpg" alt="Sam Nelson: Protagonist. A determined student uncovering the school’s hidden truths." width="2048" height="2048" loading="eager" decoding="async" /></button>
+            <figcaption><span class="count">1 / 5</span><strong>Sam Nelson</strong><span class="desc">Protagonist. A determined student uncovering the school’s hidden truths.</span></figcaption>
+          </figure>
+          <figure class="slide" data-i="1">
+            <button class="shot square" type="button" aria-label="Enlarge: Jessica Harper"><img src="../images/web/Jessica.jpg" alt="Jessica Harper: Best friend. Loyal, but with secrets of her own." width="2048" height="2048" loading="lazy" decoding="async" /></button>
+            <figcaption><span class="count">2 / 5</span><strong>Jessica Harper</strong><span class="desc">Best friend. Loyal, but with secrets of her own.</span></figcaption>
+          </figure>
+          <figure class="slide" data-i="2">
+            <button class="shot square" type="button" aria-label="Enlarge: Vivian Cortez"><img src="../images/web/Vivian.jpg" alt="Vivian Cortez: Rebel. Outspoken and willing to challenge school authority." width="2048" height="2048" loading="lazy" decoding="async" /></button>
+            <figcaption><span class="count">3 / 5</span><strong>Vivian Cortez</strong><span class="desc">Rebel. Outspoken and willing to challenge school authority.</span></figcaption>
+          </figure>
+          <figure class="slide" data-i="3">
+            <button class="shot square" type="button" aria-label="Enlarge: Mr. Anderson"><img src="../images/web/Teacher.jpg" alt="Mr. Anderson: Faculty. Knows more than he reveals." width="2048" height="2048" loading="lazy" decoding="async" /></button>
+            <figcaption><span class="count">4 / 5</span><strong>Mr. Anderson</strong><span class="desc">Faculty. Knows more than he reveals.</span></figcaption>
+          </figure>
+          <figure class="slide" data-i="4">
+            <button class="shot square" type="button" aria-label="Enlarge: Henry Evans"><img src="../images/web/Henry.jpg" alt="Henry Evans: Observer. Quiet, and tied closely to the unfolding events." width="2048" height="2048" loading="lazy" decoding="async" /></button>
+            <figcaption><span class="count">5 / 5</span><strong>Henry Evans</strong><span class="desc">Observer. Quiet, and tied closely to the unfolding events.</span></figcaption>
+          </figure>
+          </div>
+        <div class="viewer-bar">
+          <button class="nav-btn" type="button" data-step="-1" aria-label="Previous image">◀</button>
+          <div class="thumbs"><button class="thumb is-active" type="button" data-i="0" aria-label="Show Sam Nelson" aria-current="true"><img src="../images/web/Sam.jpg" alt="" loading="lazy" decoding="async" /></button><button class="thumb" type="button" data-i="1" aria-label="Show Jessica Harper"><img src="../images/web/Jessica.jpg" alt="" loading="lazy" decoding="async" /></button><button class="thumb" type="button" data-i="2" aria-label="Show Vivian Cortez"><img src="../images/web/Vivian.jpg" alt="" loading="lazy" decoding="async" /></button><button class="thumb" type="button" data-i="3" aria-label="Show Mr. Anderson"><img src="../images/web/Teacher.jpg" alt="" loading="lazy" decoding="async" /></button><button class="thumb" type="button" data-i="4" aria-label="Show Henry Evans"><img src="../images/web/Henry.jpg" alt="" loading="lazy" decoding="async" /></button></div>
+          <button class="nav-btn" type="button" data-step="1" aria-label="Next image">▶</button>
+        </div>
+        </div>
+      </section>
+      <section class="viewer-section">
+        <h2 class="eh-subtitle">Narrative structure</h2>
+        <div class="viewer single" data-viewer>
+          <div class="stage">
+          <figure class="slide is-active" data-i="0">
+            <button class="shot natural" type="button" aria-label="Enlarge: Twine Story Map"><img src="../images/web/TwineLayout.jpg" alt="Twine Story Map: Each box is a passage and each arrow is a choice link, showing how the branches split from the opening and connect to the story’s different outcomes." width="2880" height="1800" loading="eager" decoding="async" /></button>
+            <figcaption><strong>Twine Story Map</strong><span class="desc">Each box is a passage and each arrow is a choice link, showing how the branches split from the opening and connect to the story’s different outcomes.</span></figcaption>
+          </figure>
+          </div>
+        </div>
+      </section>
+
+      <nav class="project-end" aria-label="More projects">
+        <a href="../projects.html" class="back-link">◀ Back to Projects</a>
+        <a href="walk-with-us.html" class="eh-btn next-btn">Next: Walk With Us ▶</a>
+      </nav>
+    </article>
+  </main>
+
+  <div class="footer-space" aria-hidden="true"></div>
+  <footer class="site-footer">
+    <div class="forest" aria-hidden="true"></div>
+    <div class="inner">
+      <span class="thanks"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 7 6" width="16" height="14" shape-rendering="crispEdges" aria-hidden="true"><rect x="1" y="0" width="2" height="1" fill="#ff6b7d"/><rect x="4" y="0" width="2" height="1" fill="#ff6b7d"/><rect x="0" y="1" width="7" height="1" fill="#ff6b7d"/><rect x="0" y="2" width="7" height="1" fill="#ff6b7d"/><rect x="1" y="3" width="5" height="1" fill="#ff6b7d"/><rect x="2" y="4" width="3" height="1" fill="#ff6b7d"/><rect x="3" y="5" width="1" height="1" fill="#ff6b7d"/></svg> Thanks for playing</span>
+      <span>&copy; <span data-year>2026</span> Jianne Soto</span>
     </div>
-
-    <!-- CHARACTER SECTION -->
-    <h2 class="eh-subtitle">Characters</h2>
-    <div class="image-gallery">
-      <figure>
-        <img src="../images/Sam.png" alt="Sam — Determined student navigating the school's secrets" />
-        <figcaption><strong>Sam Nelson</strong><br>Determined student uncovering the school’s hidden truths.</figcaption>
-      </figure>
-      <figure>
-        <img src="../images/Jessica.png" alt="Jessica — Loyal best friend with a hidden agenda" />
-        <figcaption><strong>Jessica Harper</strong><br>Loyal best friend with secrets of her own.</figcaption>
-      </figure>
-      <figure>
-        <img src="../images/Vivian.png" alt="Vivian — Outspoken rebel challenging authority" />
-        <figcaption><strong>Vivian Cortez</strong><br>Outspoken rebel challenging school authority.</figcaption>
-      </figure>
-    </div>
-
-    <div class="image-gallery bottom">
-      <figure>
-        <img src="../images/Teacher.png" alt="Teacher — Mysterious faculty member hiding key information" />
-        <figcaption><strong>Mr. Anderson</strong><br>Mysterious faculty member who knows more than he reveals.</figcaption>
-      </figure>
-      <figure>
-        <img src="../images/Henry.png" alt="Henry — Quiet observer with deep connections to the mystery" />
-        <figcaption><strong>Henry Evans</strong><br>Quiet observer tied deeply to the unfolding events.</figcaption>
-      </figure>
-    </div>
-
-    <!-- TWINE LAYOUT -->
-    <h2 class="eh-subtitle">Narrative Structure</h2>
-    <figure>
-      <img id="twine-map" src="../images/TwineLayout.png" alt="Twine Branching Map Layout" />
-      <figcaption>
-        <strong>Twine Branching Map Layout</strong> — A visual representation of narrative choices and pathways.
-      </figcaption>
-    </figure>
-
-    <!-- ROLE DESCRIPTION -->
-    <div class="project-roles">
-      <strong>Roles:</strong> Writer · Narrative Designer · Visual Artist
-    </div>
-
-    <!-- BUTTONS -->
-    <a href="../assets/EvermoreHigh.html" class="eh-btn" target="_blank" rel="noopener">▶︎ Play Game</a>
-    <a href="../projects.html" class="back-link">← Back to Projects</a>
-  </section>
+  </footer>
 </body>
 </html>

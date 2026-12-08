@@ -3,82 +3,102 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Walk With Us</title>
+  <title>Walk With Us | Jianne Soto</title>
+  <meta name="description" content="Narrative exploration game in which a courier crosses a haunted forest with a bestiary as their only guide. I designed the player navigation and interaction flows in Figma and created the character and environment art in Procreate." />
+  <link rel="canonical" href="https://inarhis.com/projects/walk-with-us.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Walk With Us | Jianne Soto" />
+  <meta property="og:description" content="Narrative exploration game in which a courier crosses a haunted forest with a bestiary as their only guide. I designed the player navigation and interaction flows in Figma and created the character and environment art in Procreate." />
+  <meta property="og:url" content="https://inarhis.com/projects/walk-with-us.html" />
+  <meta property="og:image" content="https://inarhis.com/images/web/WalkWithUs.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#0d0b26" />
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="../style.css" />
+  <script src="../script.js" defer></script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
   <!-- NAVBAR -->
-  <nav class="navbar">
-    <div class="logo">Portfolio</div>
+  <nav class="navbar" aria-label="Main">
+    <a href="../index.html" class="logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="2" y="0" width="12" height="1" fill="#ffcf5a"/><rect x="1" y="1" width="14" height="1" fill="#ffcf5a"/><rect x="0" y="2" width="16" height="1" fill="#ffcf5a"/><rect x="0" y="3" width="16" height="1" fill="#ffcf5a"/><rect x="0" y="4" width="4" height="1" fill="#ffcf5a"/><rect x="4" y="4" width="3" height="1" fill="#1a1440"/><rect x="7" y="4" width="3" height="1" fill="#ffcf5a"/><rect x="10" y="4" width="3" height="1" fill="#1a1440"/><rect x="13" y="4" width="3" height="1" fill="#ffcf5a"/><rect x="0" y="5" width="5" height="1" fill="#ffcf5a"/><rect x="5" y="5" width="1" height="1" fill="#1a1440"/><rect x="6" y="5" width="3" height="1" fill="#ffcf5a"/><rect x="9" y="5" width="1" height="1" fill="#1a1440"/><rect x="10" y="5" width="3" height="1" fill="#ffcf5a"/><rect x="13" y="5" width="1" height="1" fill="#1a1440"/><rect x="14" y="5" width="2" height="1" fill="#ffcf5a"/><rect x="0" y="6" width="5" height="1" fill="#ffcf5a"/><rect x="5" y="6" width="1" height="1" fill="#1a1440"/><rect x="6" y="6" width="3" height="1" fill="#ffcf5a"/><rect x="9" y="6" width="1" height="1" fill="#1a1440"/><rect x="10" y="6" width="6" height="1" fill="#ffcf5a"/><rect x="0" y="7" width="5" height="1" fill="#ffcf5a"/><rect x="5" y="7" width="1" height="1" fill="#1a1440"/><rect x="6" y="7" width="4" height="1" fill="#ffcf5a"/><rect x="10" y="7" width="3" height="1" fill="#1a1440"/><rect x="13" y="7" width="3" height="1" fill="#ffcf5a"/><rect x="0" y="8" width="5" height="1" fill="#ffcf5a"/><rect x="5" y="8" width="1" height="1" fill="#1a1440"/><rect x="6" y="8" width="7" height="1" fill="#ffcf5a"/><rect x="13" y="8" width="1" height="1" fill="#1a1440"/><rect x="14" y="8" width="2" height="1" fill="#ffcf5a"/><rect x="0" y="9" width="2" height="1" fill="#ffcf5a"/><rect x="2" y="9" width="1" height="1" fill="#1a1440"/><rect x="3" y="9" width="2" height="1" fill="#ffcf5a"/><rect x="5" y="9" width="1" height="1" fill="#1a1440"/><rect x="6" y="9" width="3" height="1" fill="#ffcf5a"/><rect x="9" y="9" width="1" height="1" fill="#1a1440"/><rect x="10" y="9" width="3" height="1" fill="#ffcf5a"/><rect x="13" y="9" width="1" height="1" fill="#1a1440"/><rect x="14" y="9" width="2" height="1" fill="#ffcf5a"/><rect x="0" y="10" width="3" height="1" fill="#ffcf5a"/><rect x="3" y="10" width="2" height="1" fill="#1a1440"/><rect x="5" y="10" width="5" height="1" fill="#ffcf5a"/><rect x="10" y="10" width="3" height="1" fill="#1a1440"/><rect x="13" y="10" width="3" height="1" fill="#ffcf5a"/><rect x="0" y="11" width="16" height="1" fill="#ffcf5a"/><rect x="0" y="12" width="16" height="1" fill="#ffcf5a"/><rect x="0" y="13" width="1" height="1" fill="#ffcf5a"/><rect x="1" y="13" width="14" height="1" fill="#d9a630"/><rect x="15" y="13" width="1" height="1" fill="#ffcf5a"/><rect x="1" y="14" width="14" height="1" fill="#d9a630"/><rect x="2" y="15" width="13" height="1" fill="#d9a630"/></svg>Jianne Soto</a>
     <ul class="nav-links">
       <li><a href="../index.html">Home</a></li>
-      <li><a href="../projects.html" class="active">Projects</a></li>
+      <li><a href="../projects.html" class="active" aria-current="page">Projects</a></li>
       <li><a href="../resume.html">Resume</a></li>
       <li><a href="../contact.html">Contact</a></li>
     </ul>
   </nav>
 
-  <!-- PROJECT CONTENT -->
-  <section class="project-page">
-    <h1>Walk With Us</h1>
-    <p class="project-intro">
-      <strong>Walk With Us</strong> is an atmospheric exploration game centered around companionship, memory, and the passage of time.
-      Players traverse a mysterious town alongside spirit-like creatures, uncovering the remnants of stories left behind through environmental storytelling and visual art.
-    </p>
+  <main id="main">
+    <!-- PROJECT CONTENT -->
+    <article class="project-page px light">
+      <a class="crumb" href="../projects.html">◀ All projects</a>
 
-    <!-- TITLE IMAGE -->
-    <div class="main-image">
-      <img src="../images/WalkWithUs.png" alt="Walk With Us Title Image">
-    </div>
+      <header class="project-hero">
+        <div class="hero-text">
+          <h1>Walk With Us</h1>
+          <p class="project-intro"><strong>Walk With Us</strong> is a narrative exploration game. The player is a courier traveling through a haunted forest, using a bestiary to identify the creatures they meet and making choices that shape the kind of traveler they become. I designed the player navigation and interaction flows in Figma, iterating on layouts to improve exploration and discovery. I also created the character and environment art in Procreate, applying visual hierarchy so that important paths and characters read at a glance.</p>
+          <dl class="project-info"><dt>Year</dt><dd>2025</dd><dt>Role</dt><dd>Environment Artist · Character Designer · Narrative Collaborator</dd><dt>Tools</dt><dd>Figma · Procreate</dd></dl>
+          <div class="buttons">
+            <a href="https://ov3rgame.itch.io/walk-with-us" class="eh-btn" target="_blank" rel="noopener">▶ Play Game</a>
+          </div>
+        </div>
+        <div class="main-image">
+          <img src="../images/web/WalkWithUs.jpg" alt="Walk With Us title image" width="1619" height="1287" fetchpriority="high" />
+        </div>
+      </header>
 
-    <!-- SUPPLEMENTAL IMAGES -->
-    <h2 class="eh-subtitle">Artwork & Environment Concepts</h2>
-    <div class="image-gallery">
-      <figure>
-        <img src="../images/Town.png" alt="Town Concept Art">
-        <figcaption>
-          <strong>Town Concept:</strong> Early environmental design showing the fog-covered settlement central to the game’s story.
-        </figcaption>
-      </figure>
-      <figure>
-        <img src="../images/Bear.png" alt="Bear Character Design">
-        <figcaption>
-          <strong>Bear Spirit:</strong> Companion creature symbolizing resilience and emotional strength.
-        </figcaption>
-      </figure>
-      <figure>
-        <img src="../images/Gem.png" alt="Gem Creature Design">
-        <figcaption>
-          <strong>Gem Entity:</strong> Spirit born from fragmented memories — represents clarity and rebirth.
-        </figcaption>
-      </figure>
-    </div>
+      <section class="viewer-section">
+        <h2 class="eh-subtitle">Concept art: environments and characters</h2>
+        <div class="viewer" data-viewer>
+          <div class="stage">
+          <figure class="slide is-active" data-i="0">
+            <button class="shot" type="button" aria-label="Enlarge: Town Concept"><img src="../images/web/Town.jpg" alt="Town Concept: Environment concept for the settlement at the center of the story. A one-point perspective street leads the eye between weathered timber buildings, and the overcast, desaturated palette sets the mood." width="1080" height="609" loading="eager" decoding="async" /></button>
+            <figcaption><span class="count">1 / 5</span><strong>Town Concept</strong><span class="desc">Environment concept for the settlement at the center of the story. A one-point perspective street leads the eye between weathered timber buildings, and the overcast, desaturated palette sets the mood.</span></figcaption>
+          </figure>
+          <figure class="slide" data-i="1">
+            <button class="shot" type="button" aria-label="Enlarge: Bear Spirit"><img src="../images/web/Bear.jpg" alt="Bear Spirit: Companion creature representing resilience and emotional strength. The dark silhouette sits between the tree trunks, with only the face picked out in lighter values so it reads first." width="1080" height="609" loading="lazy" decoding="async" /></button>
+            <figcaption><span class="count">2 / 5</span><strong>Bear Spirit</strong><span class="desc">Companion creature representing resilience and emotional strength. The dark silhouette sits between the tree trunks, with only the face picked out in lighter values so it reads first.</span></figcaption>
+          </figure>
+          <figure class="slide" data-i="2">
+            <button class="shot" type="button" aria-label="Enlarge: Gem Entity"><img src="../images/web/Gem.jpg" alt="Gem Entity: Spirit born from fragmented memories, representing clarity and rebirth. The saturated green gem is the only bright accent against the muted canyon and ore cart, which makes it the focal point." width="1080" height="609" loading="lazy" decoding="async" /></button>
+            <figcaption><span class="count">3 / 5</span><strong>Gem Entity</strong><span class="desc">Spirit born from fragmented memories, representing clarity and rebirth. The saturated green gem is the only bright accent against the muted canyon and ore cart, which makes it the focal point.</span></figcaption>
+          </figure>
+          <figure class="slide" data-i="3">
+            <button class="shot" type="button" aria-label="Enlarge: Fox Spirit"><img src="../images/web/Fox.jpg" alt="Fox Spirit: Trickster companion that guides players through hidden areas and moral choices. A cool teal body and outer glow separate the spirit from the warm, desaturated town behind it." width="1080" height="609" loading="lazy" decoding="async" /></button>
+            <figcaption><span class="count">4 / 5</span><strong>Fox Spirit</strong><span class="desc">Trickster companion that guides players through hidden areas and moral choices. A cool teal body and outer glow separate the spirit from the warm, desaturated town behind it.</span></figcaption>
+          </figure>
+          <figure class="slide" data-i="4">
+            <button class="shot" type="button" aria-label="Enlarge: Cemetery Scene"><img src="../images/web/Cemetary.jpg" alt="Cemetery Scene: Key emotional setting built around remembrance and closure. Open graves and a cross headstone anchor the foreground, framed by canyon walls and a low, overcast sky." width="1080" height="609" loading="lazy" decoding="async" /></button>
+            <figcaption><span class="count">5 / 5</span><strong>Cemetery Scene</strong><span class="desc">Key emotional setting built around remembrance and closure. Open graves and a cross headstone anchor the foreground, framed by canyon walls and a low, overcast sky.</span></figcaption>
+          </figure>
+          </div>
+        <div class="viewer-bar">
+          <button class="nav-btn" type="button" data-step="-1" aria-label="Previous image">◀</button>
+          <div class="thumbs"><button class="thumb is-active" type="button" data-i="0" aria-label="Show Town Concept" aria-current="true"><img src="../images/web/Town.jpg" alt="" loading="lazy" decoding="async" /></button><button class="thumb" type="button" data-i="1" aria-label="Show Bear Spirit"><img src="../images/web/Bear.jpg" alt="" loading="lazy" decoding="async" /></button><button class="thumb" type="button" data-i="2" aria-label="Show Gem Entity"><img src="../images/web/Gem.jpg" alt="" loading="lazy" decoding="async" /></button><button class="thumb" type="button" data-i="3" aria-label="Show Fox Spirit"><img src="../images/web/Fox.jpg" alt="" loading="lazy" decoding="async" /></button><button class="thumb" type="button" data-i="4" aria-label="Show Cemetery Scene"><img src="../images/web/Cemetary.jpg" alt="" loading="lazy" decoding="async" /></button></div>
+          <button class="nav-btn" type="button" data-step="1" aria-label="Next image">▶</button>
+        </div>
+        </div>
+      </section>
 
-    <div class="image-gallery bottom">
-      <figure>
-        <img src="../images/Fox.png" alt="Fox Spirit Design">
-        <figcaption>
-          <strong>Fox Spirit:</strong> Trickster companion guiding players through hidden areas and moral choices.
-        </figcaption>
-      </figure>
-      <figure>
-        <img src="../images/Cemetary.png" alt="Cemetery Environment Concept">
-        <figcaption>
-          <strong>Cemetery Scene:</strong> Key emotional setting illustrating themes of remembrance and closure.
-        </figcaption>
-      </figure>
-    </div>
+      <nav class="project-end" aria-label="More projects">
+        <a href="../projects.html" class="back-link">◀ Back to Projects</a>
+        <a href="no-car-no-problem.html" class="eh-btn next-btn">Next: No Car, No Problem ▶</a>
+      </nav>
+    </article>
+  </main>
 
-    <!-- ROLES -->
-    <div class="project-roles">
-      <strong>Roles:</strong> Environment Artist · Character Designer · Narrative Collaborator
+  <div class="footer-space" aria-hidden="true"></div>
+  <footer class="site-footer">
+    <div class="forest" aria-hidden="true"></div>
+    <div class="inner">
+      <span class="thanks"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 7 6" width="16" height="14" shape-rendering="crispEdges" aria-hidden="true"><rect x="1" y="0" width="2" height="1" fill="#ff6b7d"/><rect x="4" y="0" width="2" height="1" fill="#ff6b7d"/><rect x="0" y="1" width="7" height="1" fill="#ff6b7d"/><rect x="0" y="2" width="7" height="1" fill="#ff6b7d"/><rect x="1" y="3" width="5" height="1" fill="#ff6b7d"/><rect x="2" y="4" width="3" height="1" fill="#ff6b7d"/><rect x="3" y="5" width="1" height="1" fill="#ff6b7d"/></svg> Thanks for playing</span>
+      <span>&copy; <span data-year>2026</span> Jianne Soto</span>
     </div>
-
-    <!-- PLAY + BACK BUTTONS -->
-    <div class="buttons">
-      <a href="https://ov3rgame.itch.io/walk-with-us" class="eh-btn" target="_blank" rel="noopener">▶︎ Play Game</a>
-      <a href="../projects.html" class="back-link">← Back to Projects</a>
-    </div>
-  </section>
+  </footer>
 </body>
 </html>

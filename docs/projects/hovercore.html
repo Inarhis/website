@@ -3,73 +3,98 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hovercore</title>
+  <title>Hovercore | Jianne Soto</title>
+  <meta name="description" content="Collaborative 3D racing prototype where players pilot hovercrafts through a futuristic city. I rigged characters in Blender for animation and real-time movement, and worked on environment modeling, level layout, and texturing." />
+  <link rel="canonical" href="https://inarhis.com/projects/hovercore.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Hovercore | Jianne Soto" />
+  <meta property="og:description" content="Collaborative 3D racing prototype where players pilot hovercrafts through a futuristic city. I rigged characters in Blender for animation and real-time movement, and worked on environment modeling, level layout, and texturing." />
+  <meta property="og:url" content="https://inarhis.com/projects/hovercore.html" />
+  <meta property="og:image" content="https://inarhis.com/images/web/Hovercore.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#0d0b26" />
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="../style.css" />
+  <script src="../script.js" defer></script>
 </head>
 <body>
-  <!-- NAVIGATION BAR -->
-  <nav class="navbar">
-    <div class="logo">Portfolio</div>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" aria-label="Main">
+    <a href="../index.html" class="logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="2" y="0" width="12" height="1" fill="#ffcf5a"/><rect x="1" y="1" width="14" height="1" fill="#ffcf5a"/><rect x="0" y="2" width="16" height="1" fill="#ffcf5a"/><rect x="0" y="3" width="16" height="1" fill="#ffcf5a"/><rect x="0" y="4" width="4" height="1" fill="#ffcf5a"/><rect x="4" y="4" width="3" height="1" fill="#1a1440"/><rect x="7" y="4" width="3" height="1" fill="#ffcf5a"/><rect x="10" y="4" width="3" height="1" fill="#1a1440"/><rect x="13" y="4" width="3" height="1" fill="#ffcf5a"/><rect x="0" y="5" width="5" height="1" fill="#ffcf5a"/><rect x="5" y="5" width="1" height="1" fill="#1a1440"/><rect x="6" y="5" width="3" height="1" fill="#ffcf5a"/><rect x="9" y="5" width="1" height="1" fill="#1a1440"/><rect x="10" y="5" width="3" height="1" fill="#ffcf5a"/><rect x="13" y="5" width="1" height="1" fill="#1a1440"/><rect x="14" y="5" width="2" height="1" fill="#ffcf5a"/><rect x="0" y="6" width="5" height="1" fill="#ffcf5a"/><rect x="5" y="6" width="1" height="1" fill="#1a1440"/><rect x="6" y="6" width="3" height="1" fill="#ffcf5a"/><rect x="9" y="6" width="1" height="1" fill="#1a1440"/><rect x="10" y="6" width="6" height="1" fill="#ffcf5a"/><rect x="0" y="7" width="5" height="1" fill="#ffcf5a"/><rect x="5" y="7" width="1" height="1" fill="#1a1440"/><rect x="6" y="7" width="4" height="1" fill="#ffcf5a"/><rect x="10" y="7" width="3" height="1" fill="#1a1440"/><rect x="13" y="7" width="3" height="1" fill="#ffcf5a"/><rect x="0" y="8" width="5" height="1" fill="#ffcf5a"/><rect x="5" y="8" width="1" height="1" fill="#1a1440"/><rect x="6" y="8" width="7" height="1" fill="#ffcf5a"/><rect x="13" y="8" width="1" height="1" fill="#1a1440"/><rect x="14" y="8" width="2" height="1" fill="#ffcf5a"/><rect x="0" y="9" width="2" height="1" fill="#ffcf5a"/><rect x="2" y="9" width="1" height="1" fill="#1a1440"/><rect x="3" y="9" width="2" height="1" fill="#ffcf5a"/><rect x="5" y="9" width="1" height="1" fill="#1a1440"/><rect x="6" y="9" width="3" height="1" fill="#ffcf5a"/><rect x="9" y="9" width="1" height="1" fill="#1a1440"/><rect x="10" y="9" width="3" height="1" fill="#ffcf5a"/><rect x="13" y="9" width="1" height="1" fill="#1a1440"/><rect x="14" y="9" width="2" height="1" fill="#ffcf5a"/><rect x="0" y="10" width="3" height="1" fill="#ffcf5a"/><rect x="3" y="10" width="2" height="1" fill="#1a1440"/><rect x="5" y="10" width="5" height="1" fill="#ffcf5a"/><rect x="10" y="10" width="3" height="1" fill="#1a1440"/><rect x="13" y="10" width="3" height="1" fill="#ffcf5a"/><rect x="0" y="11" width="16" height="1" fill="#ffcf5a"/><rect x="0" y="12" width="16" height="1" fill="#ffcf5a"/><rect x="0" y="13" width="1" height="1" fill="#ffcf5a"/><rect x="1" y="13" width="14" height="1" fill="#d9a630"/><rect x="15" y="13" width="1" height="1" fill="#ffcf5a"/><rect x="1" y="14" width="14" height="1" fill="#d9a630"/><rect x="2" y="15" width="13" height="1" fill="#d9a630"/></svg>Jianne Soto</a>
     <ul class="nav-links">
       <li><a href="../index.html">Home</a></li>
-      <li><a href="../projects.html" class="active">Projects</a></li>
+      <li><a href="../projects.html" class="active" aria-current="page">Projects</a></li>
       <li><a href="../resume.html">Resume</a></li>
       <li><a href="../contact.html">Contact</a></li>
     </ul>
   </nav>
 
-  <!-- PROJECT PAGE CONTENT -->
-  <section class="project-page">
-    <h1>Hovercore</h1>
+  <main id="main">
+    <!-- PROJECT CONTENT -->
+    <article class="project-page px light">
+      <a class="crumb" href="../projects.html">◀ All projects</a>
 
-    <p class="project-intro">
-      <strong>Hovercore</strong> is a collaborative 3D world-building and gameplay prototype exploring
-      the design and atmosphere of a futuristic racing environment. Developed as part of a short-term
-      environment and modeling demo, the project emphasizes <strong>fast movement, environmental composition,
-      prop detailing, and lighting design</strong>. The resulting prototype captures both scale and momentum,
-      establishing a foundation for future hover-based exploration games.
-    </p>
+      <header class="project-hero">
+        <div class="hero-text">
+          <h1>Hovercore</h1>
+          <p class="project-intro"><strong>Hovercore</strong> is a collaborative 3D racing prototype where players pilot hovercrafts through a futuristic environment. It was built as a short environment and gameplay demo focused on fast movement, environment composition, prop detail, and lighting. I created and implemented 3D character rigs in Blender to support animation and interactive movement, prepared the character assets for real-time use, and contributed environment modeling, level layout, and texturing.</p>
+          <dl class="project-info"><dt>Year</dt><dd>2024</dd><dt>Role</dt><dd>Environment Modeler · Level Designer · Texture Artist</dd><dt>Tools</dt><dd>Blender</dd></dl>
+          <div class="buttons">
+            <a href="https://sonfomango.itch.io/hover-core" class="eh-btn" target="_blank" rel="noopener">▶ Play Game</a>
+          </div>
+        </div>
+        <div class="main-image">
+          <img src="../images/web/Hovercore.jpg" alt="Hovercore title image" width="2055" height="1160" fetchpriority="high" />
+        </div>
+      </header>
 
-    <!-- TITLE IMAGE -->
-    <div class="main-image">
-      <img src="../images/Hovercore.png" alt="Hovercore Title Image — Main Logo" />
+      <section class="viewer-section">
+        <h2 class="eh-subtitle">Development process</h2>
+        <div class="viewer" data-viewer>
+          <div class="stage">
+          <figure class="slide is-active" data-i="0">
+            <button class="shot" type="button" aria-label="Enlarge: Level Blockout"><img src="../images/web/WIP.jpg" alt="Level Blockout: Early level composition pass. Greybox buildings line the hover track to test the layout, the scale against the player character, and how the horizon reads." width="2852" height="1747" loading="eager" decoding="async" /></button>
+            <figcaption><span class="count">1 / 4</span><strong>Level Blockout</strong><span class="desc">Early level composition pass. Greybox buildings line the hover track to test the layout, the scale against the player character, and how the horizon reads.</span></figcaption>
+          </figure>
+          <figure class="slide" data-i="1">
+            <button class="shot" type="button" aria-label="Enlarge: Lighting and Scale Pass"><img src="../images/web/WIP2.jpg" alt="Lighting and Scale Pass: Sky lighting adjusted and the city skyline checked against hovercraft scale during asset placement." width="1492" height="878" loading="lazy" decoding="async" /></button>
+            <figcaption><span class="count">2 / 4</span><strong>Lighting and Scale Pass</strong><span class="desc">Sky lighting adjusted and the city skyline checked against hovercraft scale during asset placement.</span></figcaption>
+          </figure>
+          <figure class="slide" data-i="2">
+            <button class="shot" type="button" aria-label="Enlarge: Prototype Title Screen"><img src="../images/web/Prototype.jpg" alt="Prototype Title Screen: Early title screen made before the final name was chosen, already using the synthwave look: chrome logotype, glowing perspective grid, and a three-item menu." width="1800" height="1200" loading="lazy" decoding="async" /></button>
+            <figcaption><span class="count">3 / 4</span><strong>Prototype Title Screen</strong><span class="desc">Early title screen made before the final name was chosen, already using the synthwave look: chrome logotype, glowing perspective grid, and a three-item menu.</span></figcaption>
+          </figure>
+          <figure class="slide" data-i="3">
+            <button class="shot" type="button" aria-label="Enlarge: Rock Asset Renders"><img src="../images/web/Renders.jpg" alt="Rock Asset Renders: Modular low-poly rocks with flat shading, placed on a terrain test scene with dead trees to check scale, distribution, and composition." width="960" height="540" loading="lazy" decoding="async" /></button>
+            <figcaption><span class="count">4 / 4</span><strong>Rock Asset Renders</strong><span class="desc">Modular low-poly rocks with flat shading, placed on a terrain test scene with dead trees to check scale, distribution, and composition.</span></figcaption>
+          </figure>
+          </div>
+        <div class="viewer-bar">
+          <button class="nav-btn" type="button" data-step="-1" aria-label="Previous image">◀</button>
+          <div class="thumbs"><button class="thumb is-active" type="button" data-i="0" aria-label="Show Level Blockout" aria-current="true"><img src="../images/web/WIP.jpg" alt="" loading="lazy" decoding="async" /></button><button class="thumb" type="button" data-i="1" aria-label="Show Lighting and Scale Pass"><img src="../images/web/WIP2.jpg" alt="" loading="lazy" decoding="async" /></button><button class="thumb" type="button" data-i="2" aria-label="Show Prototype Title Screen"><img src="../images/web/Prototype.jpg" alt="" loading="lazy" decoding="async" /></button><button class="thumb" type="button" data-i="3" aria-label="Show Rock Asset Renders"><img src="../images/web/Renders.jpg" alt="" loading="lazy" decoding="async" /></button></div>
+          <button class="nav-btn" type="button" data-step="1" aria-label="Next image">▶</button>
+        </div>
+        </div>
+      </section>
+
+      <nav class="project-end" aria-label="More projects">
+        <a href="../projects.html" class="back-link">◀ Back to Projects</a>
+        <a href="evermore-high.html" class="eh-btn next-btn">Next: The Mystery of Evermore High ▶</a>
+      </nav>
+    </article>
+  </main>
+
+  <div class="footer-space" aria-hidden="true"></div>
+  <footer class="site-footer">
+    <div class="forest" aria-hidden="true"></div>
+    <div class="inner">
+      <span class="thanks"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 7 6" width="16" height="14" shape-rendering="crispEdges" aria-hidden="true"><rect x="1" y="0" width="2" height="1" fill="#ff6b7d"/><rect x="4" y="0" width="2" height="1" fill="#ff6b7d"/><rect x="0" y="1" width="7" height="1" fill="#ff6b7d"/><rect x="0" y="2" width="7" height="1" fill="#ff6b7d"/><rect x="1" y="3" width="5" height="1" fill="#ff6b7d"/><rect x="2" y="4" width="3" height="1" fill="#ff6b7d"/><rect x="3" y="5" width="1" height="1" fill="#ff6b7d"/></svg> Thanks for playing</span>
+      <span>&copy; <span data-year>2026</span> Jianne Soto</span>
     </div>
-
-    <!-- IMAGE GALLERY: FIRST ROW -->
-    <h2 class="eh-subtitle">Development Process</h2>
-    <div class="image-gallery">
-      <figure>
-        <img src="../images/WIP.png" alt="Hovercore World-building Process — Early Layout" />
-        <figcaption><strong>Work-in-Progress #1:</strong> Early level composition pass showing hover-track layout and horizon test renders.</figcaption>
-      </figure>
-
-      <figure>
-        <img src="../images/WIP2.webp" alt="Hovercore Environment Development — Mid-Build" />
-        <figcaption><strong>Work-in-Progress #2:</strong> Adjusted sky lighting and hovercraft scale mockup during asset placement tests.</figcaption>
-      </figure>
-    </div>
-
-    <!-- IMAGE GALLERY: SECOND ROW -->
-    <div class="image-gallery bottom">
-      <figure>
-        <img src="../images/Prototype.webp" alt="Hovercore Prototype — Early Engine Build" />
-        <figcaption><strong>Prototype Title:</strong> Initial title for our game before we chose the final name for the game.</figcaption>
-      </figure>
-
-      <figure>
-        <img src="../images/Renders.png" alt="Hovercore Rock and Asset Renders" />
-        <figcaption><strong>Rock Renders:</strong> Finalized modular rock models used for terrain sculpting and composition tests in the demo scene.</figcaption>
-      </figure>
-    </div>
-
-    <!-- ROLES -->
-    <div class="project-roles">
-      <strong>Roles:</strong> Environment Modeler · Level Designer · Texture Artist
-    </div>
-
-    <!-- BUTTONS -->
-    <a href="https://sonfomango.itch.io/hover-core" class="eh-btn" target="_blank" rel="noopener">▶︎ Play Game</a>
-    <a href="../projects.html" class="back-link">← Back to Projects</a>
-  </section>
+  </footer>
 </body>
 </html>
