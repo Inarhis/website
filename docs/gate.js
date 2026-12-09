@@ -22,6 +22,7 @@
   css.textContent =
     'html.site-locked body > *:not(#site-gate) { display: none !important; }' +
     'html.site-locked body { overflow: hidden; }' +
+    '#site-gate, #site-gate * { box-sizing: border-box; }' +
     '#site-gate { position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; padding: 1.5rem;' +
     '  background: #110f33 radial-gradient(ellipse at 50% 30%, #26216a 0%, #110f33 70%);' +
     '  font-family: Poppins, system-ui, -apple-system, "Segoe UI", sans-serif; color: #ecebf7; }' +
