@@ -1,4 +1,9 @@
-/* Password screen for the whole site.
+/* Password lock for the whole site.
+   The lock screen lives on the home page, where visitors land first. Every other
+   page checks whether the site has been unlocked; if not, it sends the visitor
+   to the home page, and after the right password they continue to the page they
+   asked for.
+
    GitHub Pages can only serve static files, so this check runs in the browser:
    it keeps casual visitors out, but anyone who reads the page source or knows a
    file's direct address can still get to it. Not for anything truly secret.
@@ -16,8 +21,27 @@
 
   try { if (localStorage.getItem(KEY) === HASH) return; } catch (e) { /* storage blocked: ask every time */ }
 
-  // Hide the page before anything paints, then show the password screen once the body exists.
+  // Hide the page before anything paints.
   root.classList.add('site-locked');
+  var hideNow = document.createElement('style');
+  hideNow.textContent = 'html.site-locked body > *:not(#site-gate) { display: none !important; }';
+  document.head.appendChild(hideNow);
+
+  // gate.js sits at the site root, so its own address tells us where home is
+  var base = new URL('.', document.currentScript.src);
+  var home = new URL('index.html', base);
+  var here = location.pathname;
+  var isHome = here === base.pathname || here === home.pathname;
+  if (!isHome) {
+    // not on the home page: go there to unlock, remembering where the visitor was headed
+    var rest = here.slice(base.pathname.length) + location.search + location.hash;
+    location.replace(home.pathname + '?next=' + encodeURIComponent(rest));
+    return;
+  }
+  // only follow ?next= to a page on this site
+  var next = new URLSearchParams(location.search).get('next') || '';
+  if (!/^[\w\-./?=&#%]*$/.test(next) || next.indexOf('//') !== -1 || next.charAt(0) === '/') next = '';
+
   var css = document.createElement('style');
   css.textContent =
     'html.site-locked body > *:not(#site-gate) { display: none !important; }' +
@@ -63,9 +87,11 @@
 
   function unlock() {
     try { localStorage.setItem(KEY, HASH); } catch (e) { /* remember for this page only */ }
+    if (next) { location.replace(base.pathname + next); return; }
     var gate = document.getElementById('site-gate');
     if (gate) gate.remove();
     root.classList.remove('site-locked');
+    if (location.search) history.replaceState(null, '', home.pathname);
   }
 
   function build() {
