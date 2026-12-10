@@ -16,10 +16,13 @@
 (function () {
   'use strict';
   var HASH = '6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b';
-  var KEY = 'inarhis-unlocked';
+  var KEY = 'inarhis-unlocked-session';
   var root = document.documentElement;
 
-  try { if (localStorage.getItem(KEY) === HASH) return; } catch (e) { /* storage blocked: ask every time */ }
+  // The unlock lasts for this visit only (sessionStorage), so opening the site in a new
+  // tab or window, or after closing the browser, asks for the password again.
+  try { localStorage.removeItem('inarhis-unlocked'); } catch (e) { /* clear unlocks saved by the older version */ }
+  try { if (sessionStorage.getItem(KEY) === HASH) return; } catch (e) { /* storage blocked: ask every time */ }
 
   // Hide the page before anything paints.
   root.classList.add('site-locked');
@@ -86,7 +89,7 @@
   }
 
   function unlock() {
-    try { localStorage.setItem(KEY, HASH); } catch (e) { /* remember for this page only */ }
+    try { sessionStorage.setItem(KEY, HASH); } catch (e) { /* remember for this page only */ }
     if (next) { location.replace(base.pathname + next); return; }
     var gate = document.getElementById('site-gate');
     if (gate) gate.remove();
