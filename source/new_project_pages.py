@@ -128,7 +128,7 @@ PAGES = [
         slug='lantern-market', title='Lantern Market', plain='Lantern Market', cover='images/web/LanternMarket.jpg',
         desc='Cozy browser game about running a stall at a forest night market. Spirits ask for items through picture bubbles, and the player combines matching items before their patience runs out.',
         intro='<strong>Lantern Market</strong> is a cozy browser game about running a stall at a forest night market. Ghostly hamster and frog spirits float up with picture requests, and the player combines items whose icons match before each spirit’s patience runs out. It runs on an HTML5 canvas at 320 × 180, every sprite is drawn from code, and it plays with a mouse, touch, or keyboard.',
-        info=[('Year', '2026'), ('Role', 'Game Designer · Pixel Artist · Programmer'), ('Tools', 'HTML5 Canvas · JavaScript · Web Audio')],
+        info=[('Year', '2026'), ('Role', 'Creative direction · Feedback'), ('Made with', 'AI assistance (Claude)'), ('Tools', 'HTML5 Canvas · JavaScript · Web Audio')],
         play=('../games/lantern-market/index.html', '▶ Play in Browser'),
         sections=[
             embed('Play it here', '../games/lantern-market/index.html?embed=1', 'Lantern Market game',
@@ -149,7 +149,7 @@ PAGES = [
         slug='bestiary-ui', title='Walk With Us: Bestiary UI', plain='Bestiary UI Case Study', cover='images/bestiary/final-desktop.jpg',
         desc='UI case study for the Walk With Us bestiary, the courier’s only guide through a haunted forest: wireframes, a two-page journal layout, and a working prototype.',
         intro='<strong>The bestiary</strong> is the courier’s only guide in <em>Walk With Us</em>, so it has to be quick to scan in the middle of a scene and pleasant to read when the player stops to look. This case study follows it from two wireframe directions to a working journal-style prototype that uses the game’s concept art.',
-        info=[('Year', '2026'), ('Role', 'UX/UI Designer'), ('Tools', 'HTML · CSS · JavaScript')],
+        info=[('Year', '2026'), ('Role', 'Creative direction · Feedback'), ('Made with', 'AI assistance (Claude)'), ('Tools', 'HTML · CSS · JavaScript')],
         play=('../prototypes/bestiary/index.html', '▶ Try the Prototype'),
         sections=[
             text_section('The problem', '''<p class="case-text">Players meet creatures one at a time while crossing the forest, and need to check what a creature is and where it was found without losing their place. A plain list hides everything behind a full-screen page, which makes comparing creatures slow.</p>
@@ -187,7 +187,7 @@ PAGES = [
         slug='night-bus-stop', title='Night Bus Stop', plain='Night Bus Stop', cover='images/web/NightBusStop.jpg',
         desc='Stylized low-poly 3D scene of a lived-in forest bus stop at night, with a sleeping cat, flyers, puddles and fireflies, modeled, lit and rendered in Blender EEVEE.',
         intro='<strong>Night Bus Stop</strong> is a stylized low-poly environment about the last stop on a forest road. The goal was a scene that feels lived in rather than placed: poles lean, paint is patchy, flyers are taped to the glass, leaves gather on the curb, and a cat has claimed the bench while someone’s backpack waits for the bus. Warm lamp light sits against a cool blue night.',
-        info=[('Year', '2026'), ('Role', '3D Environment Artist'), ('Tools', 'Blender · EEVEE · Python')],
+        info=[('Year', '2026'), ('Role', 'Creative direction · Feedback'), ('Made with', 'AI assistance (Claude)'), ('Tools', 'Blender · EEVEE · Python')],
         play=('#renders', '▶ View Renders'),
         sections=[
             '\n      <div id="renders"></div>' + viewer('Renders', [

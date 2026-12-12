@@ -68,3 +68,19 @@ document.querySelectorAll('[data-copy]').forEach(btn => {
 
 // Footer year
 document.querySelectorAll('[data-year]').forEach(el => (el.textContent = new Date().getFullYear()));
+
+// Projects page: filter cards by focus, hide years with nothing left
+const filterBtns = document.querySelectorAll('.filter[data-filter]');
+filterBtns.forEach(btn => btn.addEventListener('click', () => {
+  const f = btn.dataset.filter;
+  filterBtns.forEach(b => { const on = b === btn; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on); });
+  document.querySelectorAll('.project-card[data-cats]').forEach(card => {
+    card.classList.toggle('is-hidden', f !== 'all' && !card.dataset.cats.split(' ').includes(f));
+  });
+  document.querySelectorAll('.year-group').forEach(group => {
+    const empty = !group.querySelector('.project-card:not(.is-hidden)');
+    group.classList.toggle('year-hidden', empty);
+    const title = group.previousElementSibling;
+    if (title && title.classList.contains('year-title')) title.classList.toggle('year-hidden', empty);
+  });
+}));

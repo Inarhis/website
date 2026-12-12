@@ -38,30 +38,41 @@
 
   <main id="main">
     <section class="projects-container">
+    <div class="filters" role="toolbar" aria-label="Filter projects">
+      <button type="button" class="filter is-on" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" class="filter" data-filter="game-art" aria-pressed="false">Game art</button>
+      <button type="button" class="filter" data-filter="ux" aria-pressed="false">UX/UI</button>
+      <button type="button" class="filter" data-filter="3d" aria-pressed="false">3D</button>
+      <button type="button" class="filter" data-filter="play" aria-pressed="false">Playable</button>
+    </div>
+    <p class="filter-note">Projects marked <span class="chip ai">AI-assisted</span> were built with Claude from my direction and feedback.</p>
     <!-- YEAR 2026 -->
     <h2 class="year-title">2026</h2>
     <div class="year-group">
       <div class="projects-grid">
-        <a href="projects/lantern-market.html" class="project-card px">
+        <a href="projects/lantern-market.html" class="project-card px" data-cats="game-art play">
           <img src="images/web/LanternMarket.jpg" alt="Lantern Market" class="project-image" width="1280" height="720" loading="lazy" decoding="async" />
           <div class="project-details">
             <h2 class="project-title">Lantern Market</h2>
+          <p class="chips"><span class="chip">Playable game</span><span class="chip">Pixel art</span><span class="chip ai" title="Built with Claude from my direction and feedback">AI-assisted</span></p>
             <p>Cozy browser game about running a stall at a forest night market. Spirits order with picture bubbles, and the player matches items before their patience runs out. Pixel art drawn in code on an HTML5 canvas.</p>
             <span class="enter" aria-hidden="true">View project <span class="arr">▶</span></span>
           </div>
         </a>
-        <a href="projects/bestiary-ui.html" class="project-card px">
+        <a href="projects/bestiary-ui.html" class="project-card px" data-cats="ux">
           <img src="images/bestiary/final-desktop.jpg" alt="Walk With Us: Bestiary UI" class="project-image" width="1440" height="900" loading="lazy" decoding="async" />
           <div class="project-details">
             <h2 class="project-title">Walk With Us: Bestiary UI</h2>
+          <p class="chips"><span class="chip">UX/UI</span><span class="chip">Prototype</span><span class="chip ai" title="Built with Claude from my direction and feedback">AI-assisted</span></p>
             <p>UI case study for the courier’s field journal in Walk With Us: two wireframe directions, a journal-spread layout, and a working prototype with keyboard navigation.</p>
             <span class="enter" aria-hidden="true">View project <span class="arr">▶</span></span>
           </div>
         </a>
-        <a href="projects/night-bus-stop.html" class="project-card px">
+        <a href="projects/night-bus-stop.html" class="project-card px" data-cats="3d">
           <img src="images/web/NightBusStop.jpg" alt="Night Bus Stop" class="project-image" width="1600" height="900" loading="lazy" decoding="async" />
           <div class="project-details">
             <h2 class="project-title">Night Bus Stop</h2>
+          <p class="chips"><span class="chip">3D environment</span><span class="chip ai" title="Built with Claude from my direction and feedback">AI-assisted</span></p>
             <p>Lived-in low-poly forest bus stop at night: a sleeping cat, taped flyers, puddles and fireflies, modeled, lit and rendered in Blender EEVEE.</p>
             <span class="enter" aria-hidden="true">View project <span class="arr">▶</span></span>
           </div>
@@ -72,10 +83,11 @@
     <h2 class="year-title">2025</h2>
     <div class="year-group">
       <div class="projects-grid">
-        <a href="projects/walk-with-us.html" class="project-card px">
+        <a href="projects/walk-with-us.html" class="project-card px" data-cats="game-art ux play">
           <img src="images/web/WalkWithUs.jpg" alt="Walk With Us" class="project-image" width="1619" height="1287" loading="lazy" decoding="async" />
           <div class="project-details">
             <h2 class="project-title">Walk With Us</h2>
+          <p class="chips"><span class="chip">Concept art</span><span class="chip">UX flows</span></p>
             <p>Narrative exploration game in which a courier crosses a haunted forest with a bestiary as their only guide. I designed the player navigation and interaction flows in Figma and created the character and environment art in Procreate.</p>
             <span class="enter" aria-hidden="true">View project <span class="arr">▶</span></span>
           </div>
@@ -86,18 +98,20 @@
     <h2 class="year-title">2024</h2>
     <div class="year-group">
       <div class="projects-grid">
-        <a href="projects/no-car-no-problem.html" class="project-card px">
+        <a href="projects/no-car-no-problem.html" class="project-card px" data-cats="game-art ux play">
           <img src="images/web/NoCarNoProblem.jpg" alt="No Car, No Problem" class="project-image" width="2691" height="1201" loading="lazy" decoding="async" />
           <div class="project-details">
             <h2 class="project-title">No Car, No Problem</h2>
+          <p class="chips"><span class="chip">Playable game</span><span class="chip">Pixel art</span><span class="chip">UI</span></p>
             <p>Momentum-based racing game built in Unity, inspired by UCSC’s transportation struggles and <em>Tiny Wings</em>. The player drives a pixel-art bus over hilly roads, balancing speed and timing to reach each stop. I created the pixel-art environments and original sound design.</p>
             <span class="enter" aria-hidden="true">View project <span class="arr">▶</span></span>
           </div>
         </a>
-        <a href="projects/hovercore.html" class="project-card px">
+        <a href="projects/hovercore.html" class="project-card px" data-cats="3d play">
           <img src="images/web/Hovercore.jpg" alt="Hovercore" class="project-image" width="2055" height="1160" loading="lazy" decoding="async" />
           <div class="project-details">
             <h2 class="project-title">Hovercore</h2>
+          <p class="chips"><span class="chip">3D environment</span><span class="chip">Playable demo</span></p>
             <p>Collaborative 3D racing prototype where players pilot hovercrafts through a futuristic city. I rigged characters in Blender for animation and real-time movement, and worked on environment modeling, level layout, and texturing.</p>
             <span class="enter" aria-hidden="true">View project <span class="arr">▶</span></span>
           </div>
@@ -108,10 +122,11 @@
     <h2 class="year-title">2022</h2>
     <div class="year-group">
       <div class="projects-grid">
-        <a href="projects/evermore-high.html" class="project-card px">
+        <a href="projects/evermore-high.html" class="project-card px" data-cats="game-art play">
           <img src="images/web/2022.jpg" alt="The Mystery of Evermore High" class="project-image" width="2879" height="1547" loading="lazy" decoding="async" />
           <div class="project-details">
             <h2 class="project-title">The Mystery of Evermore High</h2>
+          <p class="chips"><span class="chip">Narrative game</span><span class="chip">Character art</span></p>
             <p>Branching interactive narrative built in Twine. Players investigate corruption at a small-town high school, and their choices change the direction, tone, and ending of the story.</p>
             <span class="enter" aria-hidden="true">View project <span class="arr">▶</span></span>
           </div>
