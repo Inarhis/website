@@ -147,9 +147,9 @@ PAGES = [
     ),
     dict(
         slug='bestiary-ui', title='Walk With Us: Bestiary UI', plain='Bestiary UI Case Study', cover='images/bestiary/final-desktop.jpg',
-        desc='UI case study for the Walk With Us bestiary, the courier’s only guide through a haunted forest: wireframes, a two-page journal layout, and a working prototype.',
-        intro='<strong>The bestiary</strong> is the courier’s only guide in <em>Walk With Us</em>, so it has to be quick to scan in the middle of a scene and pleasant to read when the player stops to look. This case study follows it from two wireframe directions to a working journal-style prototype that uses the game’s concept art.',
-        info=[('Year', '2026'), ('Role', 'Creative direction · Feedback'), ('Tools', 'HTML · CSS · JavaScript')],
+        desc='UI case study for the Walk With Us bestiary, the courier’s only guide through a haunted forest: my creature artwork, wireframes, a two-page journal layout, and a working prototype.',
+        intro='<strong>The bestiary</strong> is the courier’s only guide in <em>Walk With Us</em>, so it has to be quick to scan in the middle of a scene and pleasant to read when the player stops to look. This case study follows it from two wireframe directions to a working journal-style prototype that uses my creature concept art from the game.',
+        info=[('Year', '2026'), ('Role', 'Creature Artist · UI Direction'), ('Tools', 'Procreate · HTML · CSS · JavaScript')],
         play=('../prototypes/bestiary/index.html', '▶ Try the Prototype'),
         sections=[
             text_section('The problem', '''<p class="case-text">Players meet creatures one at a time while crossing the forest, and need to check what a creature is and where it was found without losing their place. A plain list hides everything behind a full-screen page, which makes comparing creatures slow.</p>
@@ -163,7 +163,7 @@ PAGES = [
                 ('images/bestiary/wireframe-b.svg', 'Version B: Journal Spread', 'The index and the open entry sit side by side like two pages of a field journal, so players can compare creatures without backtracking. This is the direction I took forward.'),
             ]),
             viewer('Final design', [
-                ('images/bestiary/final-desktop.jpg', 'Desktop Journal Spread', 'Filter tabs, a progress bar, and a three-column grid on the left page. The open entry shows the concept art as a taped photo, tags for type and location, quick facts, and a handwritten field note.'),
+                ('images/bestiary/final-desktop.jpg', 'Desktop Journal Spread', 'Filter tabs, a progress bar, and a three-column grid on the left page. The open entry shows my concept art as a taped photo, tags for type and location, quick facts, and a handwritten field note.'),
                 ('images/bestiary/final-mobile.jpg', 'Mobile Layout', 'On phones the spread becomes two screens: the index, then the entry with a back link, using the same components.'),
             ]),
             text_section('Design decisions', '''<ul class="case-list">
